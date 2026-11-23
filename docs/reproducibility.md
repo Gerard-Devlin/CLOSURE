@@ -55,16 +55,25 @@ the OFT weights, tokenizer, stats, action head and proprio projector from
 that same snapshot. The runner creates a private metadata view and reuses
 the original tensor files.
 
-CLOSURE loads two external files, `static_coefficients.pt` and
-`residual_updates.pt`, plus their training `report.json`. Prepare a manifest
-from a completed [training run](training.md#export-weights):
+CLOSURE checkpoints for all four OFT suites are in the public
+[Hugging Face release](https://huggingface.co/GerardDevlin/CLOSURE-weights/tree/5795d184602e4eae1382ff6176af087e47007024/oft).
+Each suite contains `static_coefficients.pt`, `residual_updates.pt`, and
+`report.json`. Set `WEIGHTS` to an absolute directory outside the checkout.
+Download the chosen suite and generate its local deployment manifest.
 
 ```bash
-export CLOSURE_WEIGHTS="$RUNS/spatial-weights.json"
+SUITE=libero_spatial
+hf download GerardDevlin/CLOSURE-weights \
+  --revision 5795d184602e4eae1382ff6176af087e47007024 \
+  --include "oft/$SUITE/*" --local-dir "$WEIGHTS"
+export CLOSURE_WEIGHTS="$RUNS/oft-$SUITE-weights.json"
+python -m closure_vla.export_weights \
+  --report "$WEIGHTS/oft/$SUITE/report.json" --output "$CLOSURE_WEIGHTS"
 ```
 
-The manifest contains the suite, paths and SHA-256 of all three files. Four
-suites have four distinct OFT checkpoints and four sets of closure weights.
+The manifest contains the suite, paths and SHA-256 of all three files. Each
+suite uses its own official OFT base checkpoint and CLOSURE weights. Use the
+[training guide](training.md#export-weights) to export a locally trained checkpoint.
 
 ## Evaluation and latency
 

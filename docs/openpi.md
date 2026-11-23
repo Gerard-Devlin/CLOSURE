@@ -45,18 +45,25 @@ normalization statistics. Follow the
 The tokenizer cache can be populated by OpenPI on first use. Keep it under
 `OPENPI_DATA_HOME`.
 
-Set `PI_CHECKPOINT` to the corresponding base directory and
-`PI_CLOSURE_WEIGHTS` to the trained CLOSURE `closure.pt` for this backbone
-and suite. The evaluation loads the `weights` field from that file.
+Set `PI_CHECKPOINT` to the corresponding base directory. The public
+[Hugging Face release](https://huggingface.co/GerardDevlin/CLOSURE-weights/tree/5795d184602e4eae1382ff6176af087e47007024)
+provides one CLOSURE `closure.pt` per backbone and suite under `pi0/`
+and `pi05/`. Set `WEIGHTS` to an absolute directory outside the checkout.
 
 ```bash
+PI_BACKBONE=pi0
+SUITE=libero_spatial
+hf download GerardDevlin/CLOSURE-weights \
+  --revision 5795d184602e4eae1382ff6176af087e47007024 \
+  --include "$PI_BACKBONE/$SUITE/closure.pt" --local-dir "$WEIGHTS"
+export PI_CLOSURE_WEIGHTS="$WEIGHTS/$PI_BACKBONE/$SUITE/closure.pt"
 python -m closure_vla.openpi.evaluate \
-  --backbone pi0 --base-checkpoint "$PI_CHECKPOINT" --libero "$LIBERO_SRC" \
-  --weights "$PI_CLOSURE_WEIGHTS" --suite libero_spatial \
+  --backbone "$PI_BACKBONE" --base-checkpoint "$PI_CHECKPOINT" --libero "$LIBERO_SRC" \
+  --weights "$PI_CLOSURE_WEIGHTS" --suite "$SUITE" \
   --modes dense closure hard hard128 --smoke --output "$RUNS/pi0-spatial-smoke"
 ```
 
-Select `--backbone pi05` and the π₀.₅ files for π₀.₅. The runner uses
+Set `PI_BACKBONE=pi05` and the π₀.₅ base checkpoint for π₀.₅. The runner uses
 50 or 10 predicted actions respectively, executes the first five, and
 keeps ten Euler steps for both. The method names `hard` and `hard128`
 refer to the PCA Hard K64 and K128 controls. Dense-only and hard-pruning

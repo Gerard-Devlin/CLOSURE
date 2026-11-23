@@ -18,6 +18,34 @@ Use separate Linux/CUDA environments for the two runtimes.
 | OpenVLA-OFT | [OFT reproducibility](docs/reproducibility.md) |
 | π₀ and π₀.₅ | [OpenPI reproducibility](docs/openpi.md) |
 
+## 📦 Checkpoints
+
+The [Hugging Face release](https://huggingface.co/GerardDevlin/CLOSURE-weights/tree/5795d184602e4eae1382ff6176af087e47007024)
+contains the twelve CLOSURE checkpoint sets used in the main LIBERO
+evaluation. The suite directories are `libero_spatial`, `libero_object`,
+`libero_goal`, and `libero_10` within each of `oft`, `pi0`, and `pi05`.
+Set `WEIGHTS` and `RUNS` to absolute directories outside this checkout.
+
+```bash
+hf download GerardDevlin/CLOSURE-weights \
+  --revision 5795d184602e4eae1382ff6176af087e47007024 --local-dir "$WEIGHTS"
+(cd "$WEIGHTS" && sha256sum -c SHA256SUMS)
+```
+
+For OFT, generate the local weight manifest from the downloaded report.
+For example, use `libero_spatial` for the Spatial run.
+
+```bash
+mkdir -p "$RUNS"
+export CLOSURE_WEIGHTS="$RUNS/oft-spatial-weights.json"
+python -m closure_vla.export_weights \
+  --report "$WEIGHTS/oft/libero_spatial/report.json" --output "$CLOSURE_WEIGHTS"
+```
+
+For OpenPI, set `PI_CLOSURE_WEIGHTS` to the suite's `closure.pt`, for example
+`$WEIGHTS/pi0/libero_spatial/closure.pt`. The installation guides above
+identify the frozen base weights for each backbone.
+
 ## 🚀 Quickstart
 
 Set `OFT_SRC`, `LIBERO_SRC`, `OFT_CHECKPOINT`, `CLOSURE_WEIGHTS` and

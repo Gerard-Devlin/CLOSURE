@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools==80.10.2", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "closure-vla"
+version = "0.1.0"
+description = "Narrow-state visual computation for OpenVLA-OFT and OpenPI"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+closure_vla = ["*.lock.json"]
+"closure_vla.baselines.oft" = ["*.lock.json"]

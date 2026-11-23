@@ -1,0 +1,68 @@
+{
+  "acl": {
+    "source": "du-owen/VLA-ACL",
+    "source_revision": "c06c159941242d51758f24106b5a97d72a65de1b",
+    "repo": "owendudu/VLA-ACL",
+    "revision": "e8d30096b49184d2d4bb259240319a4f1c55919b",
+    "sha256": {
+      "scorer-libero-10-k32.pt": "48834b27c941a461c72f619288b17f03224db98ca62d51ffc072ceccf5686c89",
+      "scorer-libero-10-k64.pt": "a5d483d06ff0cee47e082953532108bafaa33e22e0da2fee16c69bcdd898019c",
+      "scorer-libero-goal-k32.pt": "87b6457840d4625430e0a626bb03d19c96f81492fd8facc5854217811b97a814",
+      "scorer-libero-goal-k64.pt": "f3db4becbbe24ac5299e71bcb31caf59b52a2d2ac3130b5708d9b3ec65c8e007",
+      "scorer-libero-object-k32.pt": "15bd6eafc09dcec856e0cee8a59dd126b64a9751eb9e83a31065750676363bd3",
+      "scorer-libero-object-k64.pt": "d72a5d1110d539a9240f5d527820936c5f6fe2c1e7fc1c9f4912599d2e972c48",
+      "scorer-libero-spatial-k32.pt": "924498646146656791304760045eb7d09c35b652da8715060f047a66fa1c8c08",
+      "scorer-libero-spatial-k64.pt": "c8d061a5a8bdb07727cd87faf0deb883ea85afdc9c93a9de2b332982e5d0e468"
+    }
+  },
+  "oft": {
+    "libero_object": {
+      "repo": "moojink/openvla-7b-oft-finetuned-libero-object",
+      "revision": "4c89574e1c538b6c102f43f0526d60a9d3650148",
+      "sha256": {
+        "action_head--150000_checkpoint.pt": "8465509d85b063f3c90359de0c1876c34ce3f162cc9baafbe9e75e170146e4c7",
+        "model-00001-of-00004.safetensors": "fedf457ad486f5e4ce28579a85e7b3ae1448d01884a674e9baaf7fc47125401c",
+        "model-00002-of-00004.safetensors": "cb9e4eb3991dfdb7d111e332d7d565543cabc3bc63bfc8ebba83695ad05dcaf3",
+        "model-00003-of-00004.safetensors": "f28ce17430e501109e4f512373bea70bc77d4cfe66c17a1a120a04a5a5623f8d",
+        "model-00004-of-00004.safetensors": "a877e3fece1feafb80f59f91585ce04379ee39e2bf9a25cb7b4acf237e896e60",
+        "proprio_projector--150000_checkpoint.pt": "4ae5121c2740a57f5747061e938246f9e3994bbdbfb97676ffef795221e6f8d9"
+      }
+    },
+    "libero_goal": {
+      "repo": "moojink/openvla-7b-oft-finetuned-libero-goal",
+      "revision": "c2d0f9fbbd82674683b397ff923168a12f6a307b",
+      "sha256": {
+        "action_head--50000_checkpoint.pt": "b97c2e8939ede32d8a1b29e9565d70f22040ba9e54925665e81989a0cc13ccff",
+        "model-00001-of-00004.safetensors": "aae1b9bfffacaf15e209bc8296ffa9bd07baa41d673ab005696a82525b880b2f",
+        "model-00002-of-00004.safetensors": "4cd51d327e1891f24f75d033017ed3824cc5fb9009e38498efd2dca6f89ee01d",
+        "model-00003-of-00004.safetensors": "f1c361c4cbd78b60ccea81538ca1626e00e54baba70528af8c08577771768329",
+        "model-00004-of-00004.safetensors": "a877e3fece1feafb80f59f91585ce04379ee39e2bf9a25cb7b4acf237e896e60",
+        "proprio_projector--50000_checkpoint.pt": "780595e9cca5292348697686f9ccc83d39d9d3d303e860d62c6d4609952dfff1"
+      }
+    },
+    "libero_10": {
+      "repo": "moojink/openvla-7b-oft-finetuned-libero-10",
+      "revision": "95220f9a3421a7ff12d4218e73d09ade830fa9a3",
+      "sha256": {
+        "action_head--150000_checkpoint.pt": "f0135fd1b8f9e3b40c00ee8564c2a76af2fe291a79597885100996b98a70e4bd",
+        "model-00001-of-00004.safetensors": "099772b16c1ba077c5bcff25a62e35595d2704b66f2f680af4dcf21cea03e9d4",
+        "model-00002-of-00004.safetensors": "31540314f94a71c9388b4b6b6c9d64162932174e2f3b92ea666bb73560891354",
+        "model-00003-of-00004.safetensors": "d5d817a597b121e25f7f77ac0743fed3e49e627d039e5df57af6102064f3e9a9",
+        "model-00004-of-00004.safetensors": "a877e3fece1feafb80f59f91585ce04379ee39e2bf9a25cb7b4acf237e896e60",
+        "proprio_projector--150000_checkpoint.pt": "7ea18c370d8aa1625cc6c10f0d95c4bc101805a8cc843690022fd675e89296c3"
+      }
+    },
+    "libero_spatial": {
+      "repo": "moojink/openvla-7b-oft-finetuned-libero-spatial",
+      "revision": "6d0231af0e48c5985f1ff86908f4674b84bc049b",
+      "sha256": {
+        "action_head--150000_checkpoint.pt": "809858636cf0a65009dd567d2f4e116249442790f02b8fe31f24500ea6118908",
+        "model-00001-of-00004.safetensors": "2809bd7be9422315c5ecbe91eea612f5b02925f37e0051728ad45bc993c79251",
+        "model-00002-of-00004.safetensors": "a00a7c5f2b6586ccfc89c693a9c36f3552ff455ff2b1bfea3e92642e4cd2b6d3",
+        "model-00003-of-00004.safetensors": "a894b7230a08b471af55c57dd7385fd3b51fae2c4d9307a36a8017ef57abf22a",
+        "model-00004-of-00004.safetensors": "a877e3fece1feafb80f59f91585ce04379ee39e2bf9a25cb7b4acf237e896e60",
+        "proprio_projector--150000_checkpoint.pt": "438d28e81e125166d0771762424aaf017de3a8daaebde06a5cb71157e62b3bf3"
+      }
+    }
+  }
+}

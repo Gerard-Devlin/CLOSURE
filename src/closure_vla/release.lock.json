@@ -1,0 +1,48 @@
+{
+  "backend": {
+    "default": "accelerated",
+    "dtype": "bfloat16",
+    "batch_size": 1,
+    "tile": 4,
+    "wide_scatter": true,
+    "prefix_graph": true,
+    "suffix_graph": true,
+    "graph_buckets": 12,
+    "joined_graph": false,
+    "packed_qkv": false
+  },
+  "source_sha256": {
+    "graph.py": "120e836b7d52db138f769918b7b8ffcda96b5ce41e1c030ddce91fdaa9661bc3",
+    "inference.py": "1bd16ac06bfd2c98ff6c1813922d29b8167fc9bc67d12cb0454d0d86160a9d9a",
+    "kernels.py": "1932e22cdec6e7f781319e7d9bcfaa73ee18c8540b37a2805e0c77901b81867a",
+    "latent.py": "1ecb8c6b258685f44de851e4b019cd19bc87ab36852db3c5d3b44becd592431a",
+    "model.py": "2d8d2fa697018d8189183ca21c79e1ae4cb629604c28c2a8279b71b9f1ade875",
+    "prefix.py": "08a233c21e4714318422a11572c71747fce4df3351951aa80ac7523bc005ea35",
+    "projections.py": "9812a0a3d5ac8e6531d8df881b654662e520f7be7ce8a4ca7d7ea60960e735f3",
+    "readout.py": "6d3caf62e125fbaf59b00b4324cc5863ab82f34ed7506e16cec7872562e449e8",
+    "selector.py": "62604031215dcfca41d5bcca43dd6c833355c413e438b670c03bf5e35ef23f78",
+    "weights.py": "83a3e50b709434b795eb4eb9a34aab254ca6706c25d8893cd83b6707c3482cf0"
+  },
+  "weights": {
+    "libero_10": {
+      "coefficients_sha256": "bb7a1564b3042aadab6a75c41c598506380ef2bc19184d0b39a9082259fccc80",
+      "updates_sha256": "646599ae9c39e9c938ca469239eb1494335a5789337c9c7f308da5b0fcabbd5d",
+      "report_sha256": "0557de31c40c418f49e5b3d3c8aeb806b5f87365f9d9fe226114b8cff7ed604e"
+    },
+    "libero_goal": {
+      "coefficients_sha256": "845b57687c2e5325361bb9bc22a4ff5d743d436ca8bd71c9232cf6e8fd77ce61",
+      "updates_sha256": "0eef12e3836f34acf76126fc35cd682220f48d27e981dc9817d32d117ef5cd32",
+      "report_sha256": "7e023e3a92d5aa1fcf510a67af16e2b0d6da927fb848814d47aca6e03aebd7ec"
+    },
+    "libero_object": {
+      "coefficients_sha256": "84db470099704e8e949739668b329900ec5a69d8236b88c7244540d12227e45a",
+      "updates_sha256": "5306f3f04597350705a653591dc74b29ef8d8a90adcc8b3e83863496679b127f",
+      "report_sha256": "6b9771bc6902614b9ac88611fb137cc9346c347aa8ffcb79d752a6dcce6e665e"
+    },
+    "libero_spatial": {
+      "coefficients_sha256": "dd4bceb9ffbba2f974fa2b0f991921bfc466835b3ba3b4aa13b5cb95eddeb471",
+      "updates_sha256": "d795e1c0414ecee6be162d333c847a4393603c4bbe3de8d74e8eb7eca917e7a4",
+      "report_sha256": "320810a2dec75c64f8821bf2552f7659c0af08919a46744659d08749753ec09b"
+    }
+  }
+}

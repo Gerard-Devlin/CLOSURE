@@ -1,0 +1,37 @@
+{
+  "fast_llama.py": {
+    "repository": "pkunlp-icler/FastV",
+    "commit": "d1659729b5bf1be225e99ee15783deeea80f63b1",
+    "path": "src/FastV/llava-hf/transformers/src/transformers/models/llama/modeling_llama.py",
+    "git_blob_sha": "e51b6a456c6c462528669d5fba0a938c6933ddf6",
+    "sha256": "48dfd9351aafede82ccc15bbb772571293a0669e0b7051572dc344c8a40e0726"
+  },
+  "div_arch.py": {
+    "repository": "vbdi/divprune",
+    "commit": "799e2d950aa01ba7860907f5a6d86061f885dca6",
+    "path": "LLaVA/llava/model/llava_arch.py",
+    "git_blob_sha": "5df2de4d639bbe7c2f737fd4fc3c441ff61910e2",
+    "sha256": "6df2e3369d8d747ab3a8e74b0a829aaabb1ecf43fa2a5fb7eb801d15864b315c"
+  },
+  "spec_constants.py": {
+    "repository": "alexwhz-sjtu/SpecPrune-VLA",
+    "commit": "8091adc4b574ce9008d49a1dc9a210f4eec314c1",
+    "path": "openvla-oft/experiments/robot/spec_prune_constants.py",
+    "git_blob_sha": "5807d3fdc7d50ca00f670bc6e115e88ab423dc5d",
+    "sha256": "fbbef4ac1ba3fb267d867dba95100e9a61cff1d77aff6d969a25edae3c458fc3"
+  },
+  "spec_helpers.py": {
+    "repository": "alexwhz-sjtu/SpecPrune-VLA",
+    "commit": "8091adc4b574ce9008d49a1dc9a210f4eec314c1",
+    "path": "openvla-oft/experiments/robot/spec_prune_vla.py",
+    "git_blob_sha": "44f1ef83e18a8817135df1836305fe094797a6e1",
+    "sha256": "e39e762b4d5a2676209043c9d2f7e1fbeb047a082af9afd871f60a22c88c0c3f"
+  },
+  "spec_llama.py": {
+    "repository": "alexwhz-sjtu/SpecPrune-VLA",
+    "commit": "8091adc4b574ce9008d49a1dc9a210f4eec314c1",
+    "path": "openvla-oft/prismatic/extern/hf/modeling_llama.py",
+    "git_blob_sha": "12473d0af453e1f1d9be92432f73b4fd2dd816ef",
+    "sha256": "33e60d851de64cf61aaeef8590727538ca5265c505ee597dbc9a7ef5b143e9e6"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "backbone": {
+    "repository": "chen7086/VLA-ADP",
+    "revision": "d7094b09a4996847772c1fa975f09d863e1b759a",
+    "directory": "backbone",
+    "critical_files": {
+      "prismatic/extern/hf/modeling_prismatic.py": "c234f4ac1d55cd21e86e0c5eb03ce27b0ae9741d8f740b51e95e6462d2548c3b",
+      "prismatic/extern/hf/configuration_prismatic.py": "68cc5ae34f1b46af3168d8d479cb81bb776965653453fd904aa8eefb6c8f9f68",
+      "prismatic/extern/hf/processing_prismatic.py": "2474a5c3fdd4ff15234924636dc0ead6419c89f49699193be47dbb87510a5425",
+      "experiments/robot/openvla_utils.py": "e5eb65105140cffe2f76ff773bcfc4f599564086c7e965bd6d36e9bbf2285cdd",
+      "experiments/robot/libero/run_libero_eval.py": "b08a7ed6ed91379b7dcca03e89aac966e47313e85f5bedebff82401f4d67e67b",
+      "prismatic/models/action_heads.py": "8e42df65d6407d64d47457286d9be05466d25d8a0f094aa9dfb90de84a9aa7cc",
+      "prismatic/models/projectors.py": "3ac1ef82215b30792bdaf9c980cf8b93046dec1b220597cfc0f536bfe5ebdf42",
+      "prismatic/vla/constants.py": "5b53c3a07cf1ed27bf94a88da9929e82818792d6fdc32343d133afea1a0acf3d"
+    },
+    "critical_functions": {
+      "experiments/robot/libero/run_libero_eval_prune_v2.py": {
+        "PruneV2GenerateConfig": "c1256cba3e9aae7c1f5580ec109f62b8c7afb684664d03b9025b79eeb53b8925",
+        "_initialize_components": "8a1c08fa9d998d970f21f417187fb1c7c1364c8eb92154ff9ec2b049740ddc2d",
+        "_run_one_episode": "99452be735b3365cf94936f773cd9be9e8e84dfbd878db3465f3ee1bdae08759"
+      }
+    }
+  },
+  "transformers": {
+    "repository": "moojink/transformers-openvla-oft",
+    "revision": "bc339d9ad707454c0c115970db43c260067c61ab",
+    "directory": "transformers",
+    "critical_files": {
+      "src/transformers/models/llama/modeling_llama.py": "3aac24cec583a6ef5f60b6ec634a8bd3c8377784c5c63c8cc14cb6790554c52e"
+    }
+  },
+  "dlimp": {
+    "repository": "moojink/dlimp_openvla",
+    "revision": "040105d256bd28866cc6620621a3d5f7b6b91b46",
+    "directory": "dlimp",
+    "critical_files": {}
+  },
+  "libero": {
+    "repository": "Lifelong-Robot-Learning/LIBERO",
+    "revision": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "directory": "libero",
+    "critical_files": {}
+  }
+}

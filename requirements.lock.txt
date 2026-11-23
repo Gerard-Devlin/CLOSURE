@@ -1,0 +1,41 @@
+# Linux x86_64 / Python 3.10. Install CUDA wheels and source projects first;
+# see docs/reproducibility.md. The OFT Transformers fork is intentionally
+# not listed as a PyPI dependency.
+accelerate==1.8.1
+bddl==3.6.0
+diffusers==0.30.3
+draccus==0.8.0
+easydict==1.13
+einops==0.8.2
+fastapi==0.115.14
+gym==0.26.2
+h5py==3.16.0
+huggingface-hub==0.33.1
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+json-numpy==2.1.1
+jsonlines==4.0.0
+matplotlib==3.10.3
+mujoco==3.3.3
+ninja==1.13.2
+numba==0.61.2
+numpy==1.26.4
+opencv-python==4.11.0.86
+peft==0.11.1
+protobuf==3.20.3
+PyOpenGL==3.1.10
+PyYAML==6.0.3
+rich==14.0.0
+robosuite==1.4.1
+scikit-image==0.22.0
+scipy==1.15.3
+sentencepiece==0.1.99
+tensorflow==2.15.0
+tensorflow-datasets==4.9.3
+tensorflow-graphics==2021.12.3
+tensorflow-metadata==1.15.0
+timm==0.9.10
+tokenizers==0.19.1
+triton==2.2.0
+uvicorn==0.34.3
+wandb==0.20.1

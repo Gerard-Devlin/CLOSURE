@@ -1,0 +1,75 @@
+# CLOSURE-VLA
+
+CLOSURE keeps 64 of the 512 visual positions at full width and evolves the
+remaining 448 as learned 128-channel states. The two routes share attention
+at the original positions. The full-width route runs the original
+feed-forward network. OpenVLA-OFT reads eight actions from the decoder.
+The OpenPI action expert reads the mixed-width prefix cache for its
+original ten denoising steps.
+
+![CLOSURE-VLA architecture](docs/closure-architecture.svg)
+
+## 🛠️ Installation
+
+Use separate Linux/CUDA environments for the two runtimes.
+
+| Backbone | Setup and evaluation |
+| --- | --- |
+| OpenVLA-OFT | [OFT reproducibility](docs/reproducibility.md) |
+| π₀ and π₀.₅ | [OpenPI reproducibility](docs/openpi.md) |
+
+## 🚀 Quickstart
+
+Set `OFT_SRC`, `LIBERO_SRC`, `OFT_CHECKPOINT`, `CLOSURE_WEIGHTS` and
+`RUNS` to absolute paths as in [the guide](docs/reproducibility.md).
+Run one Spatial episode with the default accelerated implementation:
+
+```bash
+python -m closure_vla.evaluate \
+  --runtime "$OFT_SRC" --libero "$LIBERO_SRC" --checkpoint "$OFT_CHECKPOINT" \
+  --suite libero_spatial --weights "$CLOSURE_WEIGHTS" \
+  --smoke --output "$RUNS/spatial-smoke"
+```
+
+Use `--backend eager` for the reference implementation. Add `--shadow`
+on the default backend to check the reference against every action chunk on
+the same observation. To evaluate the 500 official states, omit `--smoke`.
+See [evaluation and latency](docs/reproducibility.md#evaluation-and-latency)
+for the four LIBERO suites and the CLOSURE latency benchmark.
+
+For OpenPI, run a Spatial episode with the corresponding base checkpoint
+and suite weights. Set `PI_CHECKPOINT` and `PI_CLOSURE_WEIGHTS` as described
+in the [OpenPI guide](docs/openpi.md).
+
+```bash
+python -m closure_vla.openpi.evaluate --backbone pi0 \
+  --libero "$LIBERO_SRC" --base-checkpoint "$PI_CHECKPOINT" \
+  --weights "$PI_CLOSURE_WEIGHTS" --suite libero_spatial --modes closure \
+  --smoke --output "$RUNS/pi0-spatial-smoke"
+```
+
+## 🧪 Training
+
+[The OFT training guide](docs/training.md) covers RLDS preparation, teacher state
+caching, fitting the rank-128 readouts, residual training, and selection of
+the deployment checkpoint. The [OpenPI guide](docs/openpi.md#training)
+covers demonstration preparation, rank-128 fitting, and residual training.
+
+## 🧰 Baselines
+
+The [baseline guide](docs/baselines.md) covers FastV, DivPrune, SpecPrune-VLA,
+and VLA-ADP on both runtimes. External author sources are pinned by revision
+and file hash. Evaluation logs record the realized visual-token counts.
+
+## 📁 Code layout
+
+- `src/closure_vla/` contains the OpenVLA-OFT implementation.
+- `src/closure_vla/openpi/` contains the shared π₀ and π₀.₅ implementation.
+- `src/closure_vla/baselines/` contains the pruning adapters and their entry points.
+- `tests/` contains numerical tests.
+
+Keep model weights, datasets, demonstration caches, and all run outputs
+outside this checkout.
+
+See [third-party notices](THIRD_PARTY_NOTICES.md) for upstream code,
+dependencies, datasets, and checkpoints.

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1740" height="804" viewBox="0 0 1740 804" role="img" aria-labelledby="title desc">
-<title id="title">CLOSURE-VLA training and inference</title>
+<title id="title">CLOSURE-VLA training and inference — Comic Sans edition</title>
 <desc id="desc">Two LIBERO simulator camera views enter the frozen OFT prefix. In each observation, spatial PCA keeps 64 visual positions at full width; the remaining 448 positions are encoded as 128-dimensional states. All 512 visual positions and the nonvisual positions share attention at their original positions. A learned residual update carries each narrow state through the decoder. Training uses frozen OFT K/V to supervise retained reads and frozen teacher actions to supervise the action chunk.</desc>
 <metadata id="icon-credits">Snowflake and Fire by Twitter, Inc. and other Twemoji contributors, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Sources: https://github.com/jdecked/twemoji/blob/main/assets/svg/2744.svg and https://github.com/jdecked/twemoji/blob/main/assets/svg/1f525.svg. Icons scaled to fit; snowflake recolored blue.
 Robot Industrial by Pictogrammers, Apache License 2.0. Source: https://github.com/Templarian/MaterialDesign-SVG/blob/master/svg/robot-industrial.svg. Scaled to fit and recolored to match the diagram.
@@ -99,22 +99,22 @@ limitations under the License.
 <g transform="translate(0 0)">
 <rect x="30" y="24" width="409" height="268" rx="25" fill="#ebebeb" stroke="none" stroke-width="2.25"/>
 <rect x="454" y="24" width="381" height="268" rx="25" fill="#fff7df" stroke="none" stroke-width="2.25"/>
-<text x="50" y="64" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#111311">Input</text>
-<text x="475" y="64" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#111311">Token routing</text>
+<text x="50" y="64" text-anchor="start" font-family="'Comic Sans MS', cursive" font-size="34" font-weight="700" fill="#111311">Input</text>
+<text x="475" y="64" text-anchor="start" font-family="'Comic Sans MS', cursive" font-size="34" font-weight="700" fill="#111311">Token routing</text>
 <use href="#main-view" xlink:href="#main-view" transform="translate(51 82)"/>
 <rect x="51" y="82" width="116" height="70" rx="0" fill="none" stroke="#111311" stroke-width="1.8"/>
-<text x="109" y="170" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#111311">Main view</text>
+<text x="109" y="170" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="15" font-weight="700" fill="#111311">Main view</text>
 <use href="#wrist-view" xlink:href="#wrist-view" transform="translate(51 185)"/>
 <rect x="51" y="185" width="116" height="70" rx="0" fill="none" stroke="#111311" stroke-width="1.8"/>
-<text x="109" y="273" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#111311">Wrist view</text>
+<text x="109" y="273" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="15" font-weight="700" fill="#111311">Wrist view</text>
 <polyline points="167.00,117.00 190.00,117.00 190.00,220.00 167.00,220.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polyline points="190.00,167.00 208.55,167.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="218.00,167.00 208.00,171.50 208.00,162.50"/>
 <circle cx="190" cy="167" r="3.2" fill="#111311"/>
 <path d="M 229 105 L 331 130 Q 341 133 341 144 V 190 Q 341 201 331 204 L 229 229 Q 216 232 216 219 V 115 Q 216 102 229 105 Z" fill="#dcebf8" stroke="#111311" stroke-width="2.65" stroke-linejoin="round"/>
 <use href="#snow" xlink:href="#snow" transform="translate(228 118) scale(0.66666667)"/>
-<text x="278" y="91" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#111311">OFT Prefix</text>
-<text x="276" y="187" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="56" font-weight="400" fill="#111311" font-style="italic">ℰ</text>
+<text x="278" y="91" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="19" font-weight="700" fill="#111311">OFT Prefix</text>
+<text x="276" y="187" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="56" font-weight="400" fill="#111311" font-style="italic">E</text>
 <polyline points="341.00,167.00 360.55,167.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="370.00,167.00 360.00,171.50 360.00,162.50"/>
 <rect x="370" y="87" width="39" height="163" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.85"/>
@@ -123,23 +123,23 @@ limitations under the License.
 <rect x="376" y="154.2" width="27" height="24.6" rx="4" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="376" y="183.8" width="27" height="24.6" rx="4" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="376" y="213.4" width="27" height="24.6" rx="4" fill="#fb918e" stroke="none" stroke-width="2.25"/>
-<text x="389.5" y="76" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="27" font-weight="400" fill="#111311" font-style="italic">X</text>
-<text x="389.5" y="273" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#111311">512 tokens</text>
+<text x="389.5" y="76" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="27" font-weight="400" fill="#111311" font-style="italic">X</text>
+<text x="389.5" y="273" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="14" font-weight="700" fill="#111311">512 tokens</text>
 <rect x="202" y="244" width="68" height="26" rx="4" fill="#f7f7f7" stroke="#111311" stroke-width="1.55"/>
 <rect x="276" y="244" width="69" height="26" rx="4" fill="#f7f7f7" stroke="#111311" stroke-width="1.55"/>
-<text x="236" y="264" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="24" font-weight="400" fill="#111311" font-style="italic">π</text>
-<text x="310.5" y="264" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="24" font-weight="400" fill="#111311" font-style="italic">η</text>
-<text x="236" y="286" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#111311">Prompt</text>
-<text x="310.5" y="286" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#111311">Proprio</text>
-<polyline points="256.00,244.00 256.00,231.45" fill="none" stroke="#111311" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="236" y="264" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="24" font-weight="400" fill="#111311" font-style="italic">π</text>
+<text x="310.5" y="264" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="24" font-weight="400" fill="#111311" font-style="italic">η</text>
+<text x="236" y="286" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="13" font-weight="600" fill="#111311">Prompt</text>
+<text x="310.5" y="286" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="13" font-weight="600" fill="#111311">Proprio</text>
+<polyline points="256.00,244.00 256.00,231.45" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="256.00,222.00 260.50,232.00 251.50,232.00"/>
-<polyline points="292.00,244.00 292.00,223.45" fill="none" stroke="#111311" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="292.00,244.00 292.00,223.45" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="292.00,214.00 296.50,224.00 287.50,224.00"/>
 <polyline points="409.00,167.00 474.55,167.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="484.00,167.00 474.00,171.50 474.00,162.50"/>
 <rect x="484" y="124" width="130" height="86" rx="8" fill="#ffdbb1" stroke="#111311" stroke-width="2.8"/>
-<text x="549" y="184" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="53" font-weight="400" fill="#111311">𝒫</text>
-<text x="549" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#111311">Spatial PCA</text>
+<text x="549" y="184" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="53" font-weight="400" fill="#111311">P</text>
+<text x="549" y="238" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#111311">Spatial PCA</text>
 <polyline points="614.00,167.00 632.00,167.00 632.00,112.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polyline points="632.00,112.00 721.55,112.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="731.00,112.00 721.00,116.50 721.00,107.50"/>
@@ -147,25 +147,23 @@ limitations under the License.
 <polygon fill="#111311" points="650.00,215.00 640.00,219.50 640.00,210.50"/>
 <circle cx="632" cy="167" r="3.2" fill="#111311"/>
 <rect x="650" y="194" width="63" height="42" rx="5" fill="#e4f3ed" stroke="#111311" stroke-width="1.9"/>
-<text x="681.5" y="220" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#111311">Encode</text>
+<text x="681.5" y="220" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="14" font-weight="700" fill="#111311">Encode</text>
 <polyline points="713.00,215.00 721.55,215.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="731.00,215.00 721.00,219.50 721.00,210.50"/>
-<text x="774.5" y="91" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111311">64 × 4,096</text>
+<text x="774.5" y="91" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="16" font-weight="700" fill="#111311">64 × 4,096</text>
 <rect x="731" y="99" width="87" height="26" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.85"/>
 <rect x="739.0" y="103" width="14.75" height="18" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="757.75" y="103" width="14.75" height="18" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="776.5" y="103" width="14.75" height="18" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="795.25" y="103" width="14.75" height="18" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
-<text x="774.5" y="193" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111311">448 × 128</text>
+<text x="774.5" y="193" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="16" font-weight="700" fill="#111311">448 × 128</text>
 <rect x="731" y="202" width="87" height="26" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.85"/>
-<rect x="739.5" y="206" width="7.5" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="752.0" y="206" width="7.5" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="764.5" y="206" width="7.5" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="777.0" y="206" width="7.5" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="789.5" y="206" width="7.5" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="802.0" y="206" width="7.5" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<polyline points="818.00,112.00 826.00,112.00 826.00,301.00" fill="none" stroke="#111311" stroke-width="2.15" stroke-linecap="butt" stroke-linejoin="round"/>
-<polyline points="818.00,215.00 826.00,215.00" fill="none" stroke="#111311" stroke-width="2.15" stroke-linecap="butt" stroke-linejoin="round"/>
+<rect x="738.5" y="208.5" width="13.5" height="13" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="758" y="208.5" width="13.5" height="13" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="777.5" y="208.5" width="13.5" height="13" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="797" y="208.5" width="13.5" height="13" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<polyline points="818.00,112.00 826.00,112.00 826.00,301.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="818.00,215.00 826.00,215.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <circle cx="826" cy="215" r="3.2" fill="#111311"/>
 <polyline points="432.00,167.00 432.00,306.00 246.00,306.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <circle cx="432" cy="167" r="3.2" fill="#111311"/>
@@ -173,22 +171,22 @@ limitations under the License.
 <g transform="translate(875 0)">
 <rect x="30" y="24" width="409" height="268" rx="25" fill="#ebebeb" stroke="none" stroke-width="2.25"/>
 <rect x="454" y="24" width="381" height="268" rx="25" fill="#fff7df" stroke="none" stroke-width="2.25"/>
-<text x="50" y="64" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#111311">Input</text>
-<text x="475" y="64" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#111311">Token routing</text>
+<text x="50" y="64" text-anchor="start" font-family="'Comic Sans MS', cursive" font-size="34" font-weight="700" fill="#111311">Input</text>
+<text x="475" y="64" text-anchor="start" font-family="'Comic Sans MS', cursive" font-size="34" font-weight="700" fill="#111311">Token routing</text>
 <use href="#main-view" xlink:href="#main-view" transform="translate(51 82)"/>
 <rect x="51" y="82" width="116" height="70" rx="0" fill="none" stroke="#111311" stroke-width="1.8"/>
-<text x="109" y="170" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#111311">Main view</text>
+<text x="109" y="170" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="15" font-weight="700" fill="#111311">Main view</text>
 <use href="#wrist-view" xlink:href="#wrist-view" transform="translate(51 185)"/>
 <rect x="51" y="185" width="116" height="70" rx="0" fill="none" stroke="#111311" stroke-width="1.8"/>
-<text x="109" y="273" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#111311">Wrist view</text>
+<text x="109" y="273" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="15" font-weight="700" fill="#111311">Wrist view</text>
 <polyline points="167.00,117.00 190.00,117.00 190.00,220.00 167.00,220.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polyline points="190.00,167.00 208.55,167.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="218.00,167.00 208.00,171.50 208.00,162.50"/>
 <circle cx="190" cy="167" r="3.2" fill="#111311"/>
 <path d="M 229 105 L 331 130 Q 341 133 341 144 V 190 Q 341 201 331 204 L 229 229 Q 216 232 216 219 V 115 Q 216 102 229 105 Z" fill="#dcebf8" stroke="#111311" stroke-width="2.65" stroke-linejoin="round"/>
 <use href="#snow" xlink:href="#snow" transform="translate(228 118) scale(0.66666667)"/>
-<text x="278" y="91" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#111311">OFT Prefix</text>
-<text x="276" y="187" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="56" font-weight="400" fill="#111311" font-style="italic">ℰ</text>
+<text x="278" y="91" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="19" font-weight="700" fill="#111311">OFT Prefix</text>
+<text x="276" y="187" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="56" font-weight="400" fill="#111311" font-style="italic">E</text>
 <polyline points="341.00,167.00 360.55,167.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="370.00,167.00 360.00,171.50 360.00,162.50"/>
 <rect x="370" y="87" width="39" height="163" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.85"/>
@@ -197,23 +195,23 @@ limitations under the License.
 <rect x="376" y="154.2" width="27" height="24.6" rx="4" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="376" y="183.8" width="27" height="24.6" rx="4" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="376" y="213.4" width="27" height="24.6" rx="4" fill="#fb918e" stroke="none" stroke-width="2.25"/>
-<text x="389.5" y="76" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="27" font-weight="400" fill="#111311" font-style="italic">X</text>
-<text x="389.5" y="273" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#111311">512 tokens</text>
+<text x="389.5" y="76" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="27" font-weight="400" fill="#111311" font-style="italic">X</text>
+<text x="389.5" y="273" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="14" font-weight="700" fill="#111311">512 tokens</text>
 <rect x="202" y="244" width="68" height="26" rx="4" fill="#f7f7f7" stroke="#111311" stroke-width="1.55"/>
 <rect x="276" y="244" width="69" height="26" rx="4" fill="#f7f7f7" stroke="#111311" stroke-width="1.55"/>
-<text x="236" y="264" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="24" font-weight="400" fill="#111311" font-style="italic">π</text>
-<text x="310.5" y="264" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="24" font-weight="400" fill="#111311" font-style="italic">η</text>
-<text x="236" y="286" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#111311">Prompt</text>
-<text x="310.5" y="286" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#111311">Proprio</text>
-<polyline points="256.00,244.00 256.00,231.45" fill="none" stroke="#111311" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="236" y="264" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="24" font-weight="400" fill="#111311" font-style="italic">π</text>
+<text x="310.5" y="264" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="24" font-weight="400" fill="#111311" font-style="italic">η</text>
+<text x="236" y="286" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="13" font-weight="600" fill="#111311">Prompt</text>
+<text x="310.5" y="286" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="13" font-weight="600" fill="#111311">Proprio</text>
+<polyline points="256.00,244.00 256.00,231.45" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="256.00,222.00 260.50,232.00 251.50,232.00"/>
-<polyline points="292.00,244.00 292.00,223.45" fill="none" stroke="#111311" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="292.00,244.00 292.00,223.45" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="292.00,214.00 296.50,224.00 287.50,224.00"/>
 <polyline points="409.00,167.00 474.55,167.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="484.00,167.00 474.00,171.50 474.00,162.50"/>
 <rect x="484" y="124" width="130" height="86" rx="8" fill="#ffdbb1" stroke="#111311" stroke-width="2.8"/>
-<text x="549" y="184" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="53" font-weight="400" fill="#111311">𝒫</text>
-<text x="549" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#111311">Spatial PCA</text>
+<text x="549" y="184" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="53" font-weight="400" fill="#111311">P</text>
+<text x="549" y="238" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#111311">Spatial PCA</text>
 <polyline points="614.00,167.00 632.00,167.00 632.00,112.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polyline points="632.00,112.00 721.55,112.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="731.00,112.00 721.00,116.50 721.00,107.50"/>
@@ -221,29 +219,27 @@ limitations under the License.
 <polygon fill="#111311" points="650.00,215.00 640.00,219.50 640.00,210.50"/>
 <circle cx="632" cy="167" r="3.2" fill="#111311"/>
 <rect x="650" y="194" width="63" height="42" rx="5" fill="#e4f3ed" stroke="#111311" stroke-width="1.9"/>
-<text x="681.5" y="220" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#111311">Encode</text>
+<text x="681.5" y="220" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="14" font-weight="700" fill="#111311">Encode</text>
 <polyline points="713.00,215.00 721.55,215.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="731.00,215.00 721.00,219.50 721.00,210.50"/>
-<text x="774.5" y="91" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111311">64 × 4,096</text>
+<text x="774.5" y="91" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="16" font-weight="700" fill="#111311">64 × 4,096</text>
 <rect x="731" y="99" width="87" height="26" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.85"/>
 <rect x="739.0" y="103" width="14.75" height="18" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="757.75" y="103" width="14.75" height="18" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="776.5" y="103" width="14.75" height="18" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="795.25" y="103" width="14.75" height="18" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
-<text x="774.5" y="193" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111311">448 × 128</text>
+<text x="774.5" y="193" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="16" font-weight="700" fill="#111311">448 × 128</text>
 <rect x="731" y="202" width="87" height="26" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.85"/>
-<rect x="739.5" y="206" width="7.5" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="752.0" y="206" width="7.5" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="764.5" y="206" width="7.5" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="777.0" y="206" width="7.5" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="789.5" y="206" width="7.5" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="802.0" y="206" width="7.5" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<polyline points="818.00,112.00 826.00,112.00 826.00,301.00" fill="none" stroke="#111311" stroke-width="2.15" stroke-linecap="butt" stroke-linejoin="round"/>
-<polyline points="818.00,215.00 826.00,215.00" fill="none" stroke="#111311" stroke-width="2.15" stroke-linecap="butt" stroke-linejoin="round"/>
+<rect x="738.5" y="208.5" width="13.5" height="13" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="758" y="208.5" width="13.5" height="13" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="777.5" y="208.5" width="13.5" height="13" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="797" y="208.5" width="13.5" height="13" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<polyline points="818.00,112.00 826.00,112.00 826.00,301.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="818.00,215.00 826.00,215.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <circle cx="826" cy="215" r="3.2" fill="#111311"/>
 </g>
 <rect x="30" y="322" width="805" height="415" rx="25" fill="#eef5e8" stroke="none" stroke-width="2.25"/>
-<text x="52" y="364" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#111311">Distillation</text>
+<text x="52" y="364" text-anchor="start" font-family="'Comic Sans MS', cursive" font-size="34" font-weight="700" fill="#111311">Distillation</text>
 <polyline points="246.00,306.00 246.00,384.55" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="246.00,394.00 241.50,384.00 250.50,384.00"/>
 <polyline points="826.00,301.00 641.00,301.00 641.00,372.55" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
@@ -266,95 +262,90 @@ limitations under the License.
 <rect x="671.7142857142857" y="386" width="15.142857142857142" height="12" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="690.8571428571429" y="386" width="15.142857142857142" height="12" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="568" y="406" width="146" height="20" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.85"/>
-<rect x="576.5" y="410" width="9.88888888888889" height="12" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="591.3888888888889" y="410" width="9.88888888888889" height="12" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="606.2777777777777" y="410" width="9.88888888888889" height="12" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="621.1666666666666" y="410" width="9.88888888888889" height="12" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="636.0555555555555" y="410" width="9.88888888888889" height="12" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="650.9444444444445" y="410" width="9.88888888888889" height="12" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="665.8333333333334" y="410" width="9.88888888888889" height="12" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="680.7222222222222" y="410" width="9.88888888888889" height="12" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="695.6111111111111" y="410" width="9.88888888888889" height="12" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="579.5" y="410.5" width="15.5" height="11" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="601" y="410.5" width="15.5" height="11" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="622.5" y="410.5" width="15.5" height="11" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="644" y="410.5" width="15.5" height="11" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="665.5" y="410.5" width="15.5" height="11" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="687" y="410.5" width="15.5" height="11" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
 <polyline points="219.00,419.00 219.00,428.55" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="219.00,438.00 214.50,428.00 223.50,428.00"/>
 <polyline points="641.00,426.00 641.00,428.55" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="641.00,438.00 636.50,428.00 645.50,428.00"/>
 <rect x="56" y="438" width="326" height="85" rx="8" fill="#dcebf8" stroke="#111311" stroke-width="2.5"/>
-<text x="219.0" y="486.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#111311">OFT Teacher</text>
+<text x="219.0" y="486.5" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="29" font-weight="700" fill="#111311">OFT Teacher</text>
 <use href="#snow" xlink:href="#snow" transform="translate(68 450) scale(0.66666667)"/>
 <rect x="478" y="438" width="326" height="85" rx="8" fill="#ffdbb1" stroke="#111311" stroke-width="2.5"/>
-<text x="641.0" y="486.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#111311">CLOSURE Student</text>
+<text x="641.0" y="486.5" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="29" font-weight="700" fill="#111311">CLOSURE Student</text>
 <g id="training-loss-comparisons">
-<polyline points="219,523 219,528" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
-<polygon points="219,535 215,528 223,528" fill="#111311"/>
-<polyline points="641,523 641,528" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
-<polygon points="641,535 637,528 645,528" fill="#111311"/>
+<polyline points="219,523 219,525.55" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="219,535 214.5,525 223.5,525" fill="#111311"/>
+<polyline points="507,523 507,529 280,529 280,542 275.45,542" fill="none" stroke="#155E6C" stroke-width="2.35" stroke-dasharray="5 3" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="266,542 276,537.5 276,546.5" fill="#155E6C"/>
+<text x="390" y="546" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="15" font-weight="700" fill="#155E6C">Student Q and wide K/V</text>
+<polyline points="641,523 641,525.55" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="641,535 636.5,525 645.5,525" fill="#111311"/>
 <polyline points="73,523 73,655 162,655" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon points="172,655 162,650.5 162,659.5" fill="#111311"/>
 <polyline points="787,523 787,655 698,655" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon points="688,655 698,650.5 698,659.5" fill="#111311"/>
 <rect x="172" y="535" width="94" height="40" rx="10" fill="#dddddd" stroke="#111311" stroke-width="2.35"/>
 <rect x="594" y="535" width="94" height="40" rx="10" fill="#dddddd" stroke="#111311" stroke-width="2.35"/>
-<polyline points="280,555 580,555" fill="none" stroke="#111311" stroke-width="4.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<polygon points="266,555 280,547.6 280,562.4" fill="#111311"/>
-<polygon points="594,555 580,547.6 580,562.4" fill="#111311"/>
-<text x="216" y="565" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="700" fill="#111311" font-style="italic">r</text>
-<text x="231" y="552" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="17" font-weight="700" fill="#111311">*</text>
-<text x="641" y="565" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="700" fill="#111311" font-style="italic">r</text>
+<polyline points="275.45,555 584.55,555" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="266,555 276,550.5 276,559.5" fill="#111311"/>
+<polygon points="594,555 584,550.5 584,559.5" fill="#111311"/>
+<text x="216" y="565" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="32" font-weight="700" fill="#111311" font-style="italic">r</text>
+<text x="231" y="552" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#111311">*</text>
+<text x="641" y="565" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="32" font-weight="700" fill="#111311" font-style="italic">r</text>
 <polyline points="636,547 641,543 646,547" fill="none" stroke="#111311" stroke-width="1.65" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="219" y="598" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b984b">Teacher</text>
-<text x="641" y="598" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#d75b09">Student</text>
-<text x="219" y="620" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#111311">K/V-swap target</text>
-<text x="641" y="620" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#111311">Attention readout</text>
-<text x="430" y="598" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#c81017">Readout</text>
-<text x="430" y="620" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#c81017">Loss</text>
+<text x="219" y="598" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="21" font-weight="700" fill="#0b984b">Mixed target</text>
+<text x="641" y="598" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="21" font-weight="700" fill="#d75b09">Student</text>
+<text x="219" y="620" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="18" font-weight="400" fill="#111311">Teacher narrow K/V substituted</text>
+<text x="641" y="620" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="18" font-weight="400" fill="#111311">Attention readout</text>
+<text x="430" y="598" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#c81017">Readout</text>
+<text x="430" y="620" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#c81017">Loss</text>
 <rect x="172" y="635" width="94" height="40" rx="10" fill="#dddddd" stroke="#111311" stroke-width="2.35"/>
 <rect x="594" y="635" width="94" height="40" rx="10" fill="#dddddd" stroke="#111311" stroke-width="2.35"/>
-<polyline points="280,655 580,655" fill="none" stroke="#111311" stroke-width="4.25" stroke-linecap="butt" stroke-linejoin="round"/>
-<polygon points="266,655 280,647.6 280,662.4" fill="#111311"/>
-<polygon points="594,655 580,647.6 580,662.4" fill="#111311"/>
-<text x="219" y="665" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="700" fill="#111311" font-style="italic">a</text>
-<text x="641" y="665" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="32" font-weight="700" fill="#111311" font-style="italic">a</text>
+<polyline points="275.45,655 584.55,655" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="266,655 276,650.5 276,659.5" fill="#111311"/>
+<polygon points="594,655 584,650.5 584,659.5" fill="#111311"/>
+<text x="219" y="665" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="32" font-weight="700" fill="#111311" font-style="italic">a</text>
+<text x="641" y="665" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="32" font-weight="700" fill="#111311" font-style="italic">a</text>
 <polyline points="636,647 641,643 646,647" fill="none" stroke="#111311" stroke-width="1.65" stroke-linecap="butt" stroke-linejoin="round"/>
-<text x="219" y="698" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b984b">Teacher</text>
-<text x="641" y="698" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#d75b09">Student</text>
-<text x="219" y="720" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#111311">Predicted actions</text>
-<text x="641" y="720" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#111311">Predicted actions</text>
-<text x="430" y="698" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#c81017">Action</text>
-<text x="430" y="720" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#c81017">Loss</text>
+<text x="219" y="698" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="21" font-weight="700" fill="#0b984b">Teacher</text>
+<text x="641" y="698" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="21" font-weight="700" fill="#d75b09">Student</text>
+<text x="219" y="720" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="18" font-weight="400" fill="#111311">Predicted actions</text>
+<text x="641" y="720" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="18" font-weight="400" fill="#111311">Predicted actions</text>
+<text x="430" y="698" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#c81017">Action</text>
+<text x="430" y="720" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#c81017">Loss</text>
 </g>
-<text x="432.5" y="780" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#111311">(a) Training</text>
+<text x="432.5" y="780" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="35" font-weight="700" fill="#111311">(a) Training</text>
 <rect x="905" y="322" width="805" height="415" rx="25" fill="#eef5e8" stroke="none" stroke-width="2.25"/>
-<text x="928" y="364" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#111311">Policy</text>
+<text x="928" y="364" text-anchor="start" font-family="'Comic Sans MS', cursive" font-size="34" font-weight="700" fill="#111311">Policy</text>
 <polyline points="1701.00,301.00 1341.00,301.00 1341.00,373.55" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="1341.00,383.00 1336.50,373.00 1345.50,373.00"/>
-<rect x="926" y="383" width="761" height="247" rx="14" fill="#fffaf0" stroke="#d6d1bd" stroke-width="1.75"/>
-<text x="949" y="415" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111311">Decoder</text>
-<text x="1662" y="415" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#464c47">×31</text>
-<text x="950" y="451" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#111311">Wide tokens</text>
-<rect x="950" y="461" width="140" height="30" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.85"/>
+<rect x="926" y="383" width="761" height="247" rx="18" fill="#fffaf0" stroke="#d6d1bd" stroke-width="2" stroke-dasharray="9 6" stroke-linecap="round"/>
+<text x="949" y="415" text-anchor="start" font-family="'Comic Sans MS', cursive" font-size="24" font-weight="700" fill="#111311">Decoder</text>
+<text x="1662" y="415" text-anchor="end" font-family="'Comic Sans MS', cursive" font-size="20" font-weight="700" fill="#464c47">×31</text>
+<text x="950" y="451" text-anchor="start" font-family="'Comic Sans MS', cursive" font-size="18" font-weight="700" fill="#111311">Wide tokens</text>
+<rect x="950" y="461" width="140" height="30" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.45"/>
 <rect x="958.0" y="465" width="17.333333333333332" height="22" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="979.3333333333334" y="465" width="17.333333333333332" height="22" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="1000.6666666666667" y="465" width="17.333333333333332" height="22" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="1022.0000000000001" y="465" width="17.333333333333332" height="22" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="1043.3333333333333" y="465" width="17.333333333333332" height="22" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="1064.6666666666665" y="465" width="17.333333333333332" height="22" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
-<text x="950" y="511" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#464c47">+ nonvisual tokens</text>
-<text x="950" y="551" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#111311">Narrow states</text>
-<rect x="950" y="561" width="140" height="30" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.85"/>
-<rect x="958.5" y="565" width="9.222222222222221" height="22" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="972.7222222222223" y="565" width="9.222222222222221" height="22" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="986.9444444444445" y="565" width="9.222222222222221" height="22" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="1001.1666666666667" y="565" width="9.222222222222221" height="22" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="1015.3888888888889" y="565" width="9.222222222222221" height="22" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="1029.611111111111" y="565" width="9.222222222222221" height="22" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="1043.8333333333333" y="565" width="9.222222222222221" height="22" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="1058.0555555555557" y="565" width="9.222222222222221" height="22" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="1072.2777777777778" y="565" width="9.222222222222221" height="22" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="1113" y="454" width="114" height="44" rx="8" fill="#dcebf8" stroke="#111311" stroke-width="2.5"/>
-<text x="1170" y="483" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="23" font-weight="400" fill="#111311" font-style="italic">Q  K  V</text>
-<rect x="1113" y="554" width="114" height="44" rx="8" fill="#dcf1e9" stroke="#111311" stroke-width="2.5"/>
-<text x="1170" y="583" text-anchor="middle" font-family="Times New Roman, Times, serif" font-size="23" font-weight="400" fill="#111311" font-style="italic">Q  K  V</text>
+<text x="950" y="551" text-anchor="start" font-family="'Comic Sans MS', cursive" font-size="18" font-weight="700" fill="#111311">Narrow states</text>
+<rect x="950" y="561" width="140" height="30" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.45"/>
+<rect x="959" y="567.5" width="18" height="17" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="985" y="567.5" width="18" height="17" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="1011" y="567.5" width="18" height="17" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="1037" y="567.5" width="18" height="17" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="1063" y="567.5" width="18" height="17" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="1113" y="454" width="114" height="44" rx="4" fill="#dcebf8" stroke="#111311" stroke-width="1.6"/>
+<text x="1170" y="483" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="23" font-weight="400" fill="#111311" font-style="italic">Q  K  V</text>
+<rect x="1113" y="554" width="114" height="44" rx="4" fill="#dcf1e9" stroke="#111311" stroke-width="1.6"/>
+<text x="1170" y="583" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="23" font-weight="400" fill="#111311" font-style="italic">Q  K  V</text>
 <polyline points="1090.00,476.00 1103.55,476.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="1113.00,476.00 1103.00,480.50 1103.00,471.50"/>
 <polyline points="1090.00,576.00 1103.55,576.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
@@ -363,53 +354,53 @@ limitations under the License.
 <polygon fill="#111311" points="1250.00,476.00 1240.00,480.50 1240.00,471.50"/>
 <polyline points="1227.00,576.00 1240.55,576.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="1250.00,576.00 1240.00,580.50 1240.00,571.50"/>
-<rect x="1250" y="452" width="142" height="149" rx="10" fill="#eaddf0" stroke="#111311" stroke-width="2.55"/>
-<text x="1321" y="521" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111311">Joint</text>
-<text x="1321" y="550" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111311">Attention</text>
-<text x="1321" y="620" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="600" fill="#464c47">512 visual positions</text>
+<rect x="1250" y="452" width="142" height="149" rx="4" fill="#eaddf0" stroke="#111311" stroke-width="1.6"/>
+<text x="1321" y="521" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="24" font-weight="700" fill="#111311">Joint</text>
+<text x="1321" y="550" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="24" font-weight="700" fill="#111311">Attention</text>
+<text x="1321" y="620" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="13.5" font-weight="600" fill="#464c47">512 visual positions</text>
 <polyline points="1392.00,476.00 1406.55,476.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="1416.00,476.00 1406.00,480.50 1406.00,471.50"/>
 <polyline points="1392.00,576.00 1406.55,576.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="1416.00,576.00 1406.00,580.50 1406.00,571.50"/>
-<rect x="1416" y="449" width="139" height="54" rx="8" fill="#dcebf8" stroke="#111311" stroke-width="2.5"/>
-<text x="1485.5" y="482.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#111311">Native FFN</text>
-<rect x="1416" y="549" width="139" height="54" rx="8" fill="#ffdbb1" stroke="#111311" stroke-width="2.5"/>
-<use href="#flame" xlink:href="#flame" transform="translate(1428 564) scale(0.69444444)"/>
-<text x="1497" y="581" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#111311">Update</text>
+<rect x="1416" y="449" width="139" height="54" rx="4" fill="#dcebf8" stroke="#111311" stroke-width="1.6"/>
+<text x="1485.5" y="482.0" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="19" font-weight="700" fill="#111311">Native FFN</text>
+<rect x="1416" y="549" width="139" height="54" rx="4" fill="#ffdbb1" stroke="#111311" stroke-width="1.6"/>
+<use href="#flame" xlink:href="#flame" transform="translate(1428 564) scale(0.65)"/>
+<text x="1498" y="582" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="20" font-weight="700" fill="#111311">Update</text>
 <polyline points="1555.00,476.00 1565.55,476.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="1575.00,476.00 1565.00,480.50 1565.00,471.50"/>
 <polyline points="1555.00,576.00 1565.55,576.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
 <polygon fill="#111311" points="1575.00,576.00 1565.00,580.50 1565.00,571.50"/>
-<rect x="1575" y="463" width="89" height="26" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.85"/>
+<rect x="1575" y="463" width="89" height="26" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.45"/>
 <rect x="1583.0" y="467" width="15.25" height="18" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="1602.25" y="467" width="15.25" height="18" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="1621.5" y="467" width="15.25" height="18" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
 <rect x="1640.75" y="467" width="15.25" height="18" rx="3.5" fill="#fb918e" stroke="none" stroke-width="2.25"/>
-<rect x="1575" y="563" width="89" height="26" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.85"/>
-<rect x="1583.7" y="567" width="10" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="1599.1" y="567" width="10" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="1614.5" y="567" width="10" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="1629.9" y="567" width="10" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<rect x="1645.3" y="567" width="10" height="18" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
-<polyline points="1664.00,476.00 1698.00,476.00 1698.00,679.00 1552.45,679.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
-<polygon fill="#111311" points="1543.00,679.00 1553.00,674.50 1553.00,683.50"/>
-<rect x="1344" y="652" width="199" height="54" rx="8" fill="#dcebf8" stroke="#111311" stroke-width="2.5"/>
-<use href="#snow" xlink:href="#snow" transform="translate(1357 668) scale(0.66666667)"/>
-<text x="1454" y="685" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.5" font-weight="700" fill="#111311">OFT action head</text>
-<polyline points="1344.00,679.00 1326.45,679.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
-<polygon fill="#111311" points="1317.00,679.00 1327.00,674.50 1327.00,683.50"/>
-<rect x="1118" y="663" width="199" height="32" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.85"/>
-<rect x="1126.0" y="667" width="19.375" height="24" rx="3.5" fill="#9baeb9" stroke="none" stroke-width="2.25"/>
-<rect x="1149.375" y="667" width="19.375" height="24" rx="3.5" fill="#9baeb9" stroke="none" stroke-width="2.25"/>
-<rect x="1172.75" y="667" width="19.375" height="24" rx="3.5" fill="#9baeb9" stroke="none" stroke-width="2.25"/>
-<rect x="1196.125" y="667" width="19.375" height="24" rx="3.5" fill="#9baeb9" stroke="none" stroke-width="2.25"/>
-<rect x="1219.5" y="667" width="19.375" height="24" rx="3.5" fill="#9baeb9" stroke="none" stroke-width="2.25"/>
-<rect x="1242.875" y="667" width="19.375" height="24" rx="3.5" fill="#9baeb9" stroke="none" stroke-width="2.25"/>
-<rect x="1266.25" y="667" width="19.375" height="24" rx="3.5" fill="#9baeb9" stroke="none" stroke-width="2.25"/>
-<rect x="1289.625" y="667" width="19.375" height="24" rx="3.5" fill="#9baeb9" stroke="none" stroke-width="2.25"/>
-<polyline points="1118.00,679.00 1099.45,679.00" fill="none" stroke="#111311" stroke-width="2.35" stroke-linecap="butt" stroke-linejoin="round"/>
-<polygon fill="#111311" points="1090.00,679.00 1100.00,674.50 1100.00,683.50"/>
-<use href="#robot" xlink:href="#robot" transform="translate(1036 651.5) scale(2.29166667)"/>
-<text x="1217.5" y="720" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#111311">8-step action chunk</text>
-<text x="1307.5" y="780" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" fill="#111311">(b) Inference</text>
+<rect x="1575" y="563" width="89" height="26" rx="5" fill="#fffdf7" stroke="#111311" stroke-width="1.45"/>
+<rect x="1583.5" y="569.5" width="13.5" height="13" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="1603" y="569.5" width="13.5" height="13" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="1622.5" y="569.5" width="13.5" height="13" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<rect x="1642" y="569.5" width="13.5" height="13" rx="3.5" fill="#76c8b1" stroke="none" stroke-width="2.25"/>
+<g id="oft-action-output">
+<path d="M1664 476 H1698 V679 H1552.45" fill="none" stroke="#111311" stroke-width="2.35" stroke-linejoin="round"/>
+<path d="M1553 674.5 L1543 679 L1553 683.5 Z" fill="#111311"/>
+<rect x="1344" y="658" width="199" height="42" rx="4" fill="#dcebf8" stroke="#111311" stroke-width="1.6"/>
+<use href="#snow" xlink:href="#snow" transform="translate(1355 669) scale(0.55)"/>
+<text x="1455" y="685" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="18.5" font-weight="700" fill="#111311">OFT action head</text>
+<path d="M1344 679 H1300.45" fill="none" stroke="#111311" stroke-width="2.35"/>
+<path d="M1301 674.5 L1291 679 L1301 683.5 Z" fill="#111311"/>
+<rect x="1138" y="672" width="14" height="14" rx="2" fill="#9baeb9"/>
+<rect x="1157" y="672" width="14" height="14" rx="2" fill="#9baeb9"/>
+<rect x="1176" y="672" width="14" height="14" rx="2" fill="#9baeb9"/>
+<rect x="1195" y="672" width="14" height="14" rx="2" fill="#9baeb9"/>
+<rect x="1214" y="672" width="14" height="14" rx="2" fill="#9baeb9"/>
+<rect x="1233" y="672" width="14" height="14" rx="2" fill="#9baeb9"/>
+<rect x="1252" y="672" width="14" height="14" rx="2" fill="#9baeb9"/>
+<rect x="1271" y="672" width="14" height="14" rx="2" fill="#9baeb9"/>
+<path d="M1132 679 H1100.45" fill="none" stroke="#111311" stroke-width="2.35"/>
+<path d="M1101 674.5 L1091 679 L1101 683.5 Z" fill="#111311"/>
+<use href="#robot" xlink:href="#robot" transform="translate(1038 656) scale(2)"/>
+<text x="1211.5" y="713" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="16" font-weight="600" fill="#464c47">8-step action chunk</text>
+</g>
+<text x="1307.5" y="780" text-anchor="middle" font-family="'Comic Sans MS', cursive" font-size="35" font-weight="700" fill="#111311">(b) Inference</text>
 </svg>

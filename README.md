@@ -7,7 +7,7 @@ feed-forward network. OpenVLA-OFT reads eight actions from the decoder.
 The OpenPI action expert reads the mixed-width prefix cache for its
 original ten denoising steps.
 
-![CLOSURE-VLA architecture](docs/closure-architecture.svg)
+![CLOSURE-VLA architecture](docs/closure-architecture.png)
 
 ## 🛠️ Installation
 

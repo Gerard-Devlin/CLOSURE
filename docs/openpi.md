@@ -46,7 +46,7 @@ The tokenizer cache can be populated by OpenPI on first use. Keep it under
 `OPENPI_DATA_HOME`.
 
 Set `PI_CHECKPOINT` to the corresponding base directory. The public
-[Hugging Face release](https://huggingface.co/GerardDevlin/CLOSURE-weights/tree/1f8b0779cd435ec2922a7eb52a431261cca3cdc0)
+[Hugging Face release](https://huggingface.co/GerardDevlin/CLOSURE-weights/tree/34f9f8c6002fc82f6e55814ce60d8c4665d38e02)
 provides K32, K64, and K128 for π₀ and K64 for π₀.₅, with four suites per
 budget. The runner reads the wide-token budget from `closure.pt` and defaults
 to K64 for legacy checkpoints. Set `WEIGHTS` to an absolute directory
@@ -58,7 +58,7 @@ PI_BUDGET=k32
 SUITE=libero_spatial
 hf download GerardDevlin/CLOSURE-weights \
   "$PI_BACKBONE/$PI_BUDGET/$SUITE/closure.pt" \
-  --revision 1f8b0779cd435ec2922a7eb52a431261cca3cdc0 --local-dir "$WEIGHTS"
+  --revision 34f9f8c6002fc82f6e55814ce60d8c4665d38e02 --local-dir "$WEIGHTS"
 export PI_CLOSURE_WEIGHTS="$WEIGHTS/$PI_BACKBONE/$PI_BUDGET/$SUITE/closure.pt"
 python -m closure_vla.openpi.evaluate \
   --backbone "$PI_BACKBONE" --base-checkpoint "$PI_CHECKPOINT" --libero "$LIBERO_SRC" \

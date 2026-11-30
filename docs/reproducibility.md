@@ -56,7 +56,7 @@ that same snapshot. The runner creates a private metadata view and reuses
 the original tensor files.
 
 CLOSURE K64 checkpoints for all four OFT suites are in the public
-[Hugging Face release](https://huggingface.co/GerardDevlin/CLOSURE-weights/tree/1f8b0779cd435ec2922a7eb52a431261cca3cdc0/oft/k64).
+[Hugging Face release](https://huggingface.co/GerardDevlin/CLOSURE-weights/tree/34f9f8c6002fc82f6e55814ce60d8c4665d38e02/oft/k64).
 Each suite contains `static_coefficients.pt`, `residual_updates.pt`, and
 `report.json`. Set `WEIGHTS` to an absolute directory outside the checkout.
 Download the chosen suite and generate its local deployment manifest.
@@ -64,7 +64,7 @@ Download the chosen suite and generate its local deployment manifest.
 ```bash
 SUITE=libero_spatial
 hf download GerardDevlin/CLOSURE-weights \
-  --revision 1f8b0779cd435ec2922a7eb52a431261cca3cdc0 \
+  --revision 34f9f8c6002fc82f6e55814ce60d8c4665d38e02 \
   --include "oft/k64/$SUITE/*" --local-dir "$WEIGHTS"
 export CLOSURE_WEIGHTS="$RUNS/oft-$SUITE-weights.json"
 python -m closure_vla.export_weights \

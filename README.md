@@ -20,7 +20,7 @@ Use separate Linux/CUDA environments for the two runtimes.
 
 ## 📦 Checkpoints
 
-The [Hugging Face release](https://huggingface.co/GerardDevlin/CLOSURE-weights/tree/1f8b0779cd435ec2922a7eb52a431261cca3cdc0)
+The [Hugging Face release](https://huggingface.co/GerardDevlin/CLOSURE-weights/tree/34f9f8c6002fc82f6e55814ce60d8c4665d38e02)
 organizes checkpoints by backbone, wide-token budget, and LIBERO suite.
 
 | Backbone | Checkpoint directories |
@@ -35,7 +35,7 @@ this checkout.
 
 ```bash
 hf download GerardDevlin/CLOSURE-weights \
-  --revision 1f8b0779cd435ec2922a7eb52a431261cca3cdc0 \
+  --revision 34f9f8c6002fc82f6e55814ce60d8c4665d38e02 \
   --include 'oft/k64/*' 'pi0/k*/*' 'pi05/k64/*' 'SHA256SUMS' \
   --local-dir "$WEIGHTS"
 (cd "$WEIGHTS" && sha256sum -c SHA256SUMS)

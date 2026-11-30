@@ -46,24 +46,27 @@ The tokenizer cache can be populated by OpenPI on first use. Keep it under
 `OPENPI_DATA_HOME`.
 
 Set `PI_CHECKPOINT` to the corresponding base directory. The public
-[Hugging Face release](https://huggingface.co/GerardDevlin/CLOSURE-weights/tree/5795d184602e4eae1382ff6176af087e47007024)
-provides one CLOSURE `closure.pt` per backbone and suite under `pi0/`
-and `pi05/`. Set `WEIGHTS` to an absolute directory outside the checkout.
+[Hugging Face release](https://huggingface.co/GerardDevlin/CLOSURE-weights/tree/1f8b0779cd435ec2922a7eb52a431261cca3cdc0)
+provides K32, K64, and K128 for π₀ and K64 for π₀.₅, with four suites per
+budget. The runner reads the wide-token budget from `closure.pt` and defaults
+to K64 for legacy checkpoints. Set `WEIGHTS` to an absolute directory
+outside the checkout.
 
 ```bash
 PI_BACKBONE=pi0
+PI_BUDGET=k32
 SUITE=libero_spatial
 hf download GerardDevlin/CLOSURE-weights \
-  --revision 5795d184602e4eae1382ff6176af087e47007024 \
-  --include "$PI_BACKBONE/$SUITE/closure.pt" --local-dir "$WEIGHTS"
-export PI_CLOSURE_WEIGHTS="$WEIGHTS/$PI_BACKBONE/$SUITE/closure.pt"
+  "$PI_BACKBONE/$PI_BUDGET/$SUITE/closure.pt" \
+  --revision 1f8b0779cd435ec2922a7eb52a431261cca3cdc0 --local-dir "$WEIGHTS"
+export PI_CLOSURE_WEIGHTS="$WEIGHTS/$PI_BACKBONE/$PI_BUDGET/$SUITE/closure.pt"
 python -m closure_vla.openpi.evaluate \
   --backbone "$PI_BACKBONE" --base-checkpoint "$PI_CHECKPOINT" --libero "$LIBERO_SRC" \
   --weights "$PI_CLOSURE_WEIGHTS" --suite "$SUITE" \
-  --modes dense closure hard hard128 --smoke --output "$RUNS/pi0-spatial-smoke"
+  --modes dense closure hard hard128 --smoke --output "$RUNS/$PI_BACKBONE-$PI_BUDGET-$SUITE-smoke"
 ```
 
-Set `PI_BACKBONE=pi05` and the π₀.₅ base checkpoint for π₀.₅. The runner uses
+Set `PI_BACKBONE=pi05`, `PI_BUDGET=k64`, and the π₀.₅ base checkpoint for π₀.₅. The runner uses
 50 or 10 predicted actions respectively, executes the first five, and
 keeps ten Euler steps for both. The method names `hard` and `hard128`
 refer to the PCA Hard K64 and K128 controls. Dense-only and hard-pruning
@@ -115,5 +118,7 @@ torchrun --standalone --nproc_per_node=4 -m closure_vla.openpi.train \
 Training takes the prepared manifest and the affine initialization,
 applies the full single-pass
 distillation objective, and selects the last or EMA checkpoint by
-development action MAE. Set rank count, per-rank batch, and the initial
+development action MAE. Pass `--wide-count 32` or `--wide-count 128` to
+`fit` for those π₀ budgets. Training reads the budget from the fit checkpoint.
+Set rank count, per-rank batch, and the initial
 checkpoint to match the desired training run.

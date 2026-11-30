@@ -1,6 +1,6 @@
 # CLOSURE-VLA
 
-CLOSURE keeps 64 of the 512 visual positions at full width and evolves the
+CLOSURE K64 keeps 64 of the 512 visual positions at full width and evolves the
 remaining 448 as learned 128-channel states. The two routes share attention
 at the original positions. The full-width route runs the original
 feed-forward network. OpenVLA-OFT reads eight actions from the decoder.
@@ -20,15 +20,24 @@ Use separate Linux/CUDA environments for the two runtimes.
 
 ## 📦 Checkpoints
 
-The [Hugging Face release](https://huggingface.co/GerardDevlin/CLOSURE-weights/tree/5795d184602e4eae1382ff6176af087e47007024)
-contains the twelve CLOSURE checkpoint sets used in the main LIBERO
-evaluation. The suite directories are `libero_spatial`, `libero_object`,
-`libero_goal`, and `libero_10` within each of `oft`, `pi0`, and `pi05`.
-Set `WEIGHTS` and `RUNS` to absolute directories outside this checkout.
+The [Hugging Face release](https://huggingface.co/GerardDevlin/CLOSURE-weights/tree/1f8b0779cd435ec2922a7eb52a431261cca3cdc0)
+organizes checkpoints by backbone, wide-token budget, and LIBERO suite.
+
+| Backbone | Checkpoint directories |
+| --- | --- |
+| OpenVLA-OFT | `oft/k64/` |
+| π₀ | `pi0/k32/`, `pi0/k64/`, `pi0/k128/` |
+| π₀.₅ | `pi05/k64/` |
+
+Each budget includes `libero_spatial`, `libero_object`, `libero_goal`, and
+`libero_10` (Long). Set `WEIGHTS` and `RUNS` to absolute directories outside
+this checkout.
 
 ```bash
 hf download GerardDevlin/CLOSURE-weights \
-  --revision 5795d184602e4eae1382ff6176af087e47007024 --local-dir "$WEIGHTS"
+  --revision 1f8b0779cd435ec2922a7eb52a431261cca3cdc0 \
+  --include 'oft/k64/*' 'pi0/k*/*' 'pi05/k64/*' 'SHA256SUMS' \
+  --local-dir "$WEIGHTS"
 (cd "$WEIGHTS" && sha256sum -c SHA256SUMS)
 ```
 
@@ -39,11 +48,11 @@ For example, use `libero_spatial` for the Spatial run.
 mkdir -p "$RUNS"
 export CLOSURE_WEIGHTS="$RUNS/oft-spatial-weights.json"
 python -m closure_vla.export_weights \
-  --report "$WEIGHTS/oft/libero_spatial/report.json" --output "$CLOSURE_WEIGHTS"
+  --report "$WEIGHTS/oft/k64/libero_spatial/report.json" --output "$CLOSURE_WEIGHTS"
 ```
 
 For OpenPI, set `PI_CLOSURE_WEIGHTS` to the suite's `closure.pt`, for example
-`$WEIGHTS/pi0/libero_spatial/closure.pt`. The installation guides above
+`$WEIGHTS/pi0/k32/libero_spatial/closure.pt`. The installation guides above
 identify the frozen base weights for each backbone.
 
 ## 🚀 Quickstart

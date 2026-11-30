@@ -7,7 +7,7 @@ import random
 import numpy as np
 import torch
 
-from .prefix import RANK, positioned, qkv, representatives
+from .prefix import RANK, WIDE, WIDE_COUNTS, positioned, qkv, representatives
 from .records import observations, to_input, write_json
 from .runtime import add_runtime_arguments, setup
 
@@ -53,7 +53,7 @@ def fit(net, policy, split, episodes, frames_per_episode, output):
             layer = net.core.layers[1]
             h = capture[1][0]
             _, k, v = positioned(layer.self_attn, qkv(layer, h), net.core.rotary_emb(h, pos[:, :512]))
-            _, narrow = representatives(k, v)
+            _, narrow = representatives(k, v, net.wide_count)
             for i, (h, o) in enumerate(capture[1:]):
                 traces[i].append(h[0, narrow].cpu())
                 if i + 1 < len(net.blocks):
@@ -98,6 +98,7 @@ def fit(net, policy, split, episodes, frames_per_episode, output):
     torch.set_float32_matmul_precision('highest')
     torch.save({
         'weights': net.state_dict(),
+        'wide_count': net.wide_count,
         'bases': [(m.cpu(), b.cpu()) for m, b in bases],
         'fit_episodes': len(chosen), 'fit_observations': len(sampled),
         'explained_variance': variances
@@ -112,9 +113,10 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--episodes", type=int, default=64)
     parser.add_argument("--frames", type=int, default=2)
+    parser.add_argument("--wide-count", type=int, choices=WIDE_COUNTS, default=WIDE)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
-    net, policy, _ = setup(args.backbone, args.base_checkpoint)
+    net, policy, _ = setup(args.backbone, args.base_checkpoint, wide_count=args.wide_count)
     fit(net, policy, args.split, args.episodes, args.frames, args.output)
 
 

@@ -4,23 +4,8 @@ import torch
 from transformers.cache_utils import DynamicCache
 
 from .batch import BatchedClosure, batched_support, input_batch, row3, row4
-from .prefix import VISUAL, positioned, qkv, read, wide_update
+from .prefix import VISUAL, WIDE, positioned, qkv, read, tile_support, wide_update
 from .runtime import setup
-
-
-def support128(k,v):
-    groups=torch.arange(VISUAL,device=k.device).reshape(2,8,2,4,4)
-    groups=groups.permute(0,1,3,2,4).reshape(64,8)
-    def normalized(x):
-        x=x[:,:,:VISUAL].transpose(1,2).flatten(2).float()
-        return x/x.square().mean(dim=(1,2),keepdim=True).sqrt().clamp_min(1e-8)
-    z=torch.cat((normalized(k)[:,groups],normalized(v)[:,groups]),dim=-1)
-    z=z-z.mean(dim=-2,keepdim=True)
-    _,vectors=torch.linalg.eigh(z @ z.transpose(-2,-1))
-    axis=vectors[...,-1]
-    lo,hi=axis.argmin(-1),axis.argmax(-1)
-    hi=torch.where(lo==hi,(lo+4)%8,hi)
-    return groups.expand(k.shape[0],-1,-1).gather(2,torch.stack((lo,hi),-1)).flatten(1).sort().values
 
 
 class EvaluationModel(BatchedClosure):
@@ -31,7 +16,7 @@ class EvaluationModel(BatchedClosure):
         for i,layer in enumerate(self.core.layers):
             q,k,v=positioned(layer.self_attn,qkv(layer,hidden),self.core.rotary_emb(hidden,positions))
             if i==1:
-                selected=(batched_support(k,v)[0] if mode=='hard' else support128(k,v))
+                selected=(batched_support(k,v)[0] if mode=='hard' else tile_support(k, v, 128))
                 text=torch.arange(VISUAL,valid.shape[1],device=k.device).expand(k.shape[0],-1)
                 rows=torch.cat((selected,text),dim=1)
                 hidden=row3(hidden,rows)
@@ -51,12 +36,13 @@ class EvaluationModel(BatchedClosure):
 
 class Engine:
     def __init__(self, backbone, base_checkpoint, checkpoint=None):
-        self.reference,self.policy,self.native=setup(backbone, base_checkpoint)
+        state = torch.load(checkpoint, map_location='cpu', weights_only=True) if checkpoint else None
+        wide_count = state.get('wide_count', WIDE) if state is not None else WIDE
+        self.reference,self.policy,self.native=setup(backbone, base_checkpoint, wide_count=wide_count)
         config = self.reference.model.config
         self.noise_shape = (config.action_horizon, config.action_dim)
-        self.net=EvaluationModel(self.reference.model).cuda().eval()
-        if checkpoint:
-            state=torch.load(checkpoint,map_location='cpu',weights_only=True)
+        self.net=EvaluationModel(self.reference.model, wide_count=wide_count).cuda().eval()
+        if state is not None:
             self.net.load_state_dict(state['weights'])
             self.reference.load_state_dict(state['weights'])
         torch.set_float32_matmul_precision('highest')

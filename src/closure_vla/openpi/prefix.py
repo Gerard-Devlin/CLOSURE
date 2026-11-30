@@ -8,21 +8,47 @@ from transformers.models.gemma import modeling_gemma as gemma
 VISUAL = 512
 WIDE = 64
 RANK = 128
+WIDE_TILES = {32: (4, 8), 128: (2, 4)}
+WIDE_COUNTS = (32, WIDE, 128)
 
 
-def representatives(keys, values):
-    """Two K/V PCA-extreme representatives per 4×4 window and camera."""
-    groups = torch.arange(VISUAL, device=keys.device).reshape(2, 4, 4, 4, 4)
-    groups = groups.permute(0, 1, 3, 2, 4).reshape(32, 16)
-    k, v = (x[0, :, :VISUAL].transpose(0, 1).flatten(1).float() for x in (keys, values))
-    features = torch.cat((k[groups] / k.square().mean().sqrt().clamp_min(1e-8),
-                          v[groups] / v.square().mean().sqrt().clamp_min(1e-8)), dim=-1)
+def tile_support(keys, values, wide_count):
+    """Return the two K/V PCA extremes per tile for K32 and K128."""
+    height, width = WIDE_TILES[wide_count]
+    size = height * width
+    groups = torch.arange(VISUAL, device=keys.device).reshape(2, 16 // height, height, 16 // width, width)
+    groups = groups.permute(0, 1, 3, 2, 4).reshape(-1, size)
+
+    def normalized(x):
+        x = x[:, :, :VISUAL].transpose(1, 2).flatten(2).float()
+        return x / x.square().mean(dim=(1, 2), keepdim=True).sqrt().clamp_min(1e-8)
+
+    features = torch.cat((normalized(keys)[:, groups], normalized(values)[:, groups]), dim=-1)
     centered = features - features.mean(dim=-2, keepdim=True)
     _, axes = torch.linalg.eigh(centered @ centered.transpose(-2, -1))
     axis = axes[..., -1]
     low, high = axis.argmin(-1), axis.argmax(-1)
-    high = torch.where(high == low, (low + 8) % 16, high)
-    selected = groups.gather(1, torch.stack((low, high), dim=-1)).flatten().sort().values
+    high = torch.where(low == high, (low + size // 2) % size, high)
+    return groups.expand(keys.shape[0], -1, -1).gather(2, torch.stack((low, high), -1)).flatten(1).sort().values
+
+
+def representatives(keys, values, wide_count=WIDE):
+    """Select two K/V PCA extremes per camera tile."""
+    if wide_count == WIDE:
+        # Keep the original single-observation K64 arithmetic.
+        groups = torch.arange(VISUAL, device=keys.device).reshape(2, 4, 4, 4, 4)
+        groups = groups.permute(0, 1, 3, 2, 4).reshape(32, 16)
+        k, v = (x[0, :, :VISUAL].transpose(0, 1).flatten(1).float() for x in (keys, values))
+        features = torch.cat((k[groups] / k.square().mean().sqrt().clamp_min(1e-8),
+                              v[groups] / v.square().mean().sqrt().clamp_min(1e-8)), dim=-1)
+        centered = features - features.mean(dim=-2, keepdim=True)
+        _, axes = torch.linalg.eigh(centered @ centered.transpose(-2, -1))
+        axis = axes[..., -1]
+        low, high = axis.argmin(-1), axis.argmax(-1)
+        high = torch.where(high == low, (low + 8) % 16, high)
+        selected = groups.gather(1, torch.stack((low, high), dim=-1)).flatten().sort().values
+    else:
+        selected = tile_support(keys, values, wide_count)[0]
     keep_mask = torch.ones(VISUAL, dtype=torch.bool, device=keys.device)
     keep_mask[selected] = False
     return selected, keep_mask.nonzero().flatten()
@@ -73,8 +99,11 @@ class NarrowLayer(nn.Module):
 
 
 class PrefixClosure(nn.Module):
-    def __init__(self, model):
+    def __init__(self, model, wide_count=WIDE):
         super().__init__()
+        if wide_count not in WIDE_COUNTS:
+            raise ValueError(f"Unsupported wide budget: {wide_count}")
+        self.wide_count = wide_count
         # The large pretrained policy is owned by the caller and frozen.
         object.__setattr__(self, 'model', model)
         core = self.core
@@ -114,7 +143,7 @@ class PrefixClosure(nn.Module):
             rope = self.core.rotary_emb(hidden, positions)
             q, k, v = positioned(attention, raw, rope)
             if i == 1 and mode != 'dense_manual':
-                selected, narrow = representatives(k, v)
+                selected, narrow = representatives(k, v, self.wide_count)
                 rows = torch.cat((selected, torch.arange(VISUAL, valid.shape[1], device=valid.device)))
                 if mode in ('closure', 'refresh'):
                     z = self.encoder(hidden[:, narrow])

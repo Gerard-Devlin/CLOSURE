@@ -4,7 +4,7 @@ import torch
 import jax
 from transformers.cache_utils import DynamicCache
 
-from .prefix import VISUAL, PrefixClosure, positioned, qkv, read, wide_update
+from .prefix import VISUAL, WIDE, PrefixClosure, positioned, qkv, read, tile_support, wide_update
 from openpi.models.model import Observation
 
 
@@ -14,8 +14,13 @@ def input_batch(policy, rows):
     return Observation.from_dict(tensors)
 
 
-def batched_support(keys, values):
+def batched_support(keys, values, wide_count=WIDE):
     batch = keys.shape[0]
+    if wide_count != WIDE:
+        wide = tile_support(keys, values, wide_count)
+        positions = torch.arange(VISUAL, device=keys.device).expand(batch, -1)
+        narrow = positions.scatter(1, wide, VISUAL).sort().values[:, :VISUAL - wide_count]
+        return wide, narrow
     groups = torch.arange(VISUAL,device=keys.device).view(2,4,4,4,4)
     groups = groups.permute(0,1,3,2,4).reshape(32,16)
     k,v=(x[:,:,:VISUAL].transpose(1,2).flatten(2).float() for x in (keys,values))
@@ -69,7 +74,7 @@ class BatchedClosure(PrefixClosure):
             q,k,v=positioned(attn,qkv(layer,hidden),self.core.rotary_emb(hidden,positions))
             if mode=='closure' and i==1:
                 with torch.no_grad():
-                    wide,narrow=batched_support(k,v)
+                    wide,narrow=batched_support(k,v,self.wide_count)
                 text=torch.arange(VISUAL,valid.shape[1],device=wide.device).expand(wide.shape[0],-1)
                 rows=torch.cat((wide,text),dim=1)
                 z=self.encoder(row3(hidden,narrow))

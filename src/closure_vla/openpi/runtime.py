@@ -86,11 +86,11 @@ def load_base(backbone, checkpoint, device="cuda"):
     return model, policy
 
 
-def setup(backbone, checkpoint):
+def setup(backbone, checkpoint, *, wide_count=64):
     from .prefix import PrefixClosure
 
     model, policy = load_base(backbone, checkpoint)
-    return PrefixClosure(model).cuda(), policy, model.sample_actions
+    return PrefixClosure(model, wide_count=wide_count).cuda(), policy, model.sample_actions
 
 
 def noise_for(suite, task, state, query, horizon, dim):

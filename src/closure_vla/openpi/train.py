@@ -17,6 +17,7 @@ from torch.utils.data import Dataset, DataLoader, DistributedSampler
 
 from .batch import BatchedClosure, input_batch
 from .memory import MemoryClosure
+from .prefix import WIDE
 from .validation import evaluate
 from .records import write_json
 from .runtime import add_runtime_arguments, setup
@@ -119,10 +120,11 @@ def main():
     train=Frames(doc['train'])
     assert len(train)==doc['train_frames']
     dev=[row for ep in doc['dev'] for row in ep['observations']]
-    exact,policy,_=setup(a.backbone, a.base_checkpoint)
-    executor = MemoryClosure if a.backbone == 'pi05' else BatchedClosure
-    batched=executor(exact.model).cuda()
     initial=torch.load(a.initial,map_location='cpu',weights_only=True)
+    wide_count = initial.get('wide_count', WIDE)
+    exact,policy,_=setup(a.backbone, a.base_checkpoint, wide_count=wide_count)
+    executor = MemoryClosure if a.backbone == 'pi05' or wide_count in (32, 128) else BatchedClosure
+    batched=executor(exact.model, wide_count=wide_count).cuda()
     batched.load_state_dict(initial['weights'])
     module=DistributedDataParallel(Objective(batched),device_ids=[local],broadcast_buffers=False)
     opt=torch.optim.AdamW(batched.parameters(),lr=a.lr,weight_decay=0.)
@@ -182,7 +184,8 @@ def main():
     if rank==0:
         label,selected,stats=('ema',ema_weights,averaged) if averaged['action_mae']<last['action_mae'] else (
             'last',weights,last)
-        torch.save(dict(weights=selected,fit_episodes=len(doc['train']),fit_observations=len(train),
+        torch.save(dict(weights=selected,wide_count=wide_count,
+                        fit_episodes=len(doc['train']),fit_observations=len(train),
                         selected_fraction=1.0,selected_epoch=1,selected_variant=label,dev=stats,
                         batch_per_rank=a.batch,training_precision=a.precision),
                    a.output/'weight.tmp')

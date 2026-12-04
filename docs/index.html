@@ -12,13 +12,15 @@
   <meta property="og:image:alt" content="CLOSURE-VLA success and latency results on LIBERO">
   <link rel="canonical" href="https://gerard-devlin.github.io/CLOSURE/">
   <title>CLOSURE-VLA | Narrow Visual States for Efficient Robot Policies</title>
-  <link rel="stylesheet" href="project.css?v=28b9b6eff1">
-  <script src="project.js?v=c3f15b7989" defer></script>
-  <script src="project-charts.js?v=0abc3f2ae9" defer></script>
+  <link rel="preload" href="fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="project.css?v=c1b2e4d914">
+  <script src="project.js?v=a928b85c58" defer></script>
+  <script src="project-charts.js?v=b4173e6986" defer></script>
+  <script src="project-hero-motion.js?v=00bd76815b" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header" data-menu-ready>
     <div class="header-inner">
       <a class="wordmark" href="#top" aria-label="CLOSURE-VLA project home">CLOSURE–VLA</a>
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="header-navigation" hidden>
@@ -36,9 +38,9 @@
   </header>
   <main id="main" tabindex="-1">
     <article id="top" aria-labelledby="title">
-      <div class="cover page-width">
+      <div class="cover">
+        <canvas class="hero-particles" aria-hidden="true"></canvas>
         <header class="cover-heading">
-          <p class="cover-name">CLOSURE–VLA</p>
           <h1 id="title">Narrow Visual States for Efficient Robot Policies</h1>
           <p class="authors">
             <span>Youwen Xu<sup>1</sup>,</span>
@@ -141,11 +143,11 @@
       </div>
     </article>
   </main>
-  <dialog class="figure-dialog" aria-labelledby="figure-title">
+  <dialog class="figure-dialog" aria-labelledby="figure-title" aria-describedby="figure-caption">
     <div class="figure-dialog-inner">
-      <header><h2 id="figure-title">Figure</h2><form method="dialog"><button type="submit">Close</button></form></header>
+      <h2 id="figure-title" tabindex="-1" autofocus>Figure</h2>
       <img alt="">
-      <p class="figure-dialog-caption"></p>
+      <p class="figure-dialog-caption" id="figure-caption"></p>
     </div>
   </dialog>
   <footer class="page-width footer">

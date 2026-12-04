@@ -409,15 +409,47 @@ function drawBudgetLabels(series, x, y) {
   }).join("") + `<text x="${x(dense[1])-8}" y="${y(dense[2])-10}" text-anchor="end">Dense</text>`;
 }
 
+function watchChartGrowth(plot) {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return () => {};
+  }
+
+  plot.dataset.chartGrowth = "pending";
+  const viewport = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .32) return;
+    plot.dataset.chartGrowth = "playing";
+    viewport.disconnect();
+  }, { threshold: .32 });
+
+  function finish(event) {
+    if (event.animationName === "chart-grow") delete plot.dataset.chartGrowth;
+  }
+
+  plot.addEventListener("animationend", finish);
+  plot.addEventListener("animationcancel", finish);
+  viewport.observe(plot);
+  return () => {
+    viewport.disconnect();
+    plot.removeEventListener("animationend", finish);
+    plot.removeEventListener("animationcancel", finish);
+  };
+}
+
 function graph(container, options) {
   const labels = options.labels;
   const scatter = options.series?.flatMap(([name,color,shape,,samples]) =>
     samples.map(([budget,latency,score]) => [budget ? `${name} ${budget}` : name,latency,score,color,shape])) ?? options.scatter;
   const tooltip = document.createElement("div");
   tooltip.className = scatter ? "chart-line-tooltip chart-scatter-tooltip" : "chart-line-tooltip";
+  const revealCurves = Boolean(options.series || labels);
+  const clipId = container.parentElement.id + "-curve-clip";
+  let drawnWidth = 0;
+
   function draw() {
     const width = Math.round(container.clientWidth);
-    if (!width) return;
+    if (!width || width === drawnWidth) return;
+    if (drawnWidth && container.dataset.chartGrowth === "playing") delete container.dataset.chartGrowth;
+    drawnWidth = width;
     const height = options.series ? (width < 460 ? 296 : 404) : (width < 460 ? 242 : 284);
     const left = options.series ? 59 : 48;
     const right = width - 13, top = options.series ? 25 : 14, bottom = height - 47;
@@ -445,8 +477,12 @@ function graph(container, options) {
     const axes = options.series ?
       `<path d="M${left} ${top}V${bottom}H${right}" fill="none" stroke="#888"/>
       <text transform="translate(12 ${(top + bottom) / 2}) rotate(-90)" text-anchor="middle">${options.yLabel ?? "Average success"}</text>` : "";
+    const clip = revealCurves ? `<defs><clipPath id="${clipId}"><rect class="curve-clip" width="${width}" height="${height}"/></clipPath></defs>` : "";
+    const curves = guideLines + marks + annotations;
     container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${options.title}" fill="#555" font-family="inherit" font-size="12">
-      <title>${options.title}</title>${grid}${axes}${xticks}${guideLines}${marks}${annotations}<text x="${(left + right) / 2}" y="${height - 6}" text-anchor="middle">${options.xLabel}</text>
+      <title>${options.title}</title>${clip}${grid}${axes}${xticks}
+      ${revealCurves ? `<g clip-path="url(#${clipId})">${curves}</g>` : curves}
+      <text x="${(left + right) / 2}" y="${height - 6}" text-anchor="middle">${options.xLabel}</text>
       </svg>`;
     tooltip.hidden = true;
     container.append(tooltip);
@@ -511,7 +547,12 @@ function graph(container, options) {
   draw();
   const resize = new ResizeObserver(draw);
   resize.observe(container);
-  return () => resize.disconnect();
+
+  const stopGrowth = revealCurves ? watchChartGrowth(container) : null;
+  return () => {
+    resize.disconnect();
+    stopGrowth?.();
+  };
 }
 
 const panels = {
@@ -556,6 +597,7 @@ function setupCharts(group) {
           bars([["Spatial",.02023,blue],["Spatial",.02937,gray],["Long",.02236,blue],["Long",.03551,gray]],
             {max:.04,ticks:["0",".01",".02",".03",".04"],format:value => value.toFixed(5)}) +
           '<p class="chart-note">Thirty dense trajectories per suite. Both methods used the same replay observations and 64 wide positions.</p>';
+        cleanGraph = watchChartGrowth(panel.querySelector(".chart-bars"));
       }
       return;
     }
@@ -607,8 +649,12 @@ function setupCharts(group) {
         xticks:Array.from({length:max/step+1},(_,index) => index*step),
         scatter:methodRows.map(row => [row[0],row[7],row[scoreIndex],methodColor(row[0])])});
     }
+    const barPlot = panel.querySelector(".chart-bars");
+    if (barPlot) cleanGraph = watchChartGrowth(barPlot);
+
     for (const button of panel.querySelectorAll("[data-filter]")) {
       button.addEventListener("click", () => {
+        if (button.getAttribute("aria-pressed") === "true") return;
         const filter = button.dataset.filter;
         if (filter === "backbone") backbone = button.value;
         else score = button.value;
@@ -618,7 +664,11 @@ function setupCharts(group) {
     }
   }
   tabs.forEach((tab,index) => {
-    tab.addEventListener("click", () => { selected = index; render(); });
+    tab.addEventListener("click", () => {
+      if (index === selected) return;
+      selected = index;
+      render();
+    });
     tab.addEventListener("keydown", event => {
       const target = {
         ArrowLeft:(index + tabs.length - 1) % tabs.length,

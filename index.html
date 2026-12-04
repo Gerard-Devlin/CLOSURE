@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CLOSURE-VLA accelerates frozen robot policies with mixed-width visual states that keep all visual positions accessible to attention.">
+  <title>CLOSURE-VLA | Narrow Visual States for Efficient Robot Policies</title>
+  <link rel="stylesheet" href="project.css">
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap navbar">
+      <a class="wordmark" href="./">CLOSURE<span>–</span>VLA</a>
+      <nav aria-label="Page sections">
+        <a href="#method">Method</a><a href="#results">Results</a><a href="#cite">Citation</a>
+      </nav>
+      <a class="nav-paper" href="https://arxiv.org/abs/2612.05230">arXiv</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">CLOSURE-VLA <span>·</span> December 2026</p>
+          <h1>Narrow Visual States for Efficient Robot Policies</h1>
+          <p class="intro">Keep every visual position available to attention. Run the original full-width blocks on a small subset.</p>
+          <div class="actions" aria-label="Project resources">
+            <a class="primary" href="https://arxiv.org/abs/2612.05230">Read the paper</a>
+            <a href="https://github.com/Gerard-Devlin/CLOSURE">Code</a>
+            <a href="https://huggingface.co/GerardDevlin/CLOSURE-weights">Weights</a>
+          </div>
+        </div>
+        <figure class="routing" aria-label="Illustration of the K64 visual allocation. Dark pink patches are full width and pale green patches are narrow states.">
+          <div class="routing-top"><span>Visual state allocation</span><strong>K64</strong></div>
+          <div class="grids" aria-hidden="true">
+            <div><div class="patch-grid" data-view="0"></div><span>Main camera</span></div>
+            <div><div class="patch-grid" data-view="1"></div><span>Wrist camera</span></div>
+          </div>
+          <figcaption class="routing-legend">
+            <span><i class="wide-key"></i>64 full-width</span>
+            <span><i class="narrow-key"></i>448 narrow</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap authors">
+      <p>Youwen Xu<sup>1</sup>, Yunjie Tan<sup>2,†</sup>, Rongxiang Zeng<sup>3,†</sup>, Jing Guo<sup>2</sup>, Zhijian Wu<sup>4</sup>, Zhiyu Zhang<sup>1</sup>, Yixian Li<sup>2,*</sup></p>
+      <p class="affiliations"><sup>1</sup> East China University of Science and Technology &nbsp; <sup>2</sup> HHS Robotics &nbsp; <sup>3</sup> RWTH Aachen University &nbsp; <sup>4</sup> Westlake University</p>
+      <p class="affiliations">† Co-second authors. &nbsp; * Corresponding author.</p>
+    </div>
+
+    <section class="wrap section" id="method">
+      <div class="section-heading">
+        <p class="eyebrow">Method</p>
+        <h2>512 visual positions, two state widths</h2>
+      </div>
+      <div class="method-text">
+        <p>After a shared prefix, CLOSURE keeps 64 visual positions at full width. The other 448 carry 128-dimensional residual states, updated independently across layers. Both paths produce keys and values at their original positions.</p>
+        <p>We freeze the base policy and fit the narrow pathway on demonstrations. OpenVLA-OFT distills attention readouts and action chunks. On π₀ and π₀.₅, the narrow pathway builds the visual prefix cache that the action expert reads during denoising.</p>
+      </div>
+      <figure class="paper-figure">
+        <a href="closure-architecture.png"><img src="closure-architecture.png" width="1740" height="804" loading="lazy" decoding="async" alt="CLOSURE training and inference on OpenVLA-OFT, showing token routing, joint attention, and teacher distillation."></a>
+        <figcaption>Training and inference on OpenVLA-OFT. Only the training path uses the dense teacher.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section results" id="results">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Results</p>
+          <h2>LIBERO success and policy latency</h2>
+        </div>
+        <p class="section-intro">Across the four LIBERO suites, CLOSURE K64 reaches 96.35% on OpenVLA-OFT and 96.30% on π₀.₅. On π₀, increasing the wide budget to K128 raises success from 89.90% to 91.95%.</p>
+        <figure class="paper-figure">
+          <a href="closure-libero-results.png"><img src="closure-libero-results.png" width="2048" height="773" loading="lazy" decoding="async" alt="LIBERO success relative to CLOSURE across three backbones, and average success versus decoder-trunk latency for CLOSURE and pruning baselines on π₀."></a>
+          <figcaption>The left panel shows success relative to CLOSURE K64, with raw success rates in red. The right panel uses decoder-trunk latency on π₀. K counts full-width positions for CLOSURE and the target retained positions for pruning baselines.</figcaption>
+        </figure>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Full-policy speed and success table">
+          <table>
+            <caption>K64 success and full-policy speedup</caption>
+            <thead><tr><th scope="col">Backbone</th><th scope="col">Dense success</th><th scope="col">CLOSURE success</th><th scope="col">Full-policy speedup</th><th scope="col">Timing baseline</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">OpenVLA-OFT</th><td>96.95%</td><td>96.35%</td><td>1.34×</td><td>Native dense</td></tr>
+              <tr><th scope="row">π₀</th><td>93.10%</td><td>89.90%</td><td>1.30×</td><td>Matched-prefix dense</td></tr>
+              <tr><th scope="row">π₀.₅</th><td>96.75%</td><td>96.30%</td><td>1.31×</td><td>Matched-prefix dense</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Success is compared with the native dense policy. Matched-prefix timing for the flow policies uses the same 512 active visual positions.</p>
+        <aside class="result-detail"><h3>Matched-cost pruning on π₀</h3><p>On 400 paired starts, CLOSURE solved 362 episodes and spatial-PCA K88 solved 262. Full-policy median latencies differed by at most 0.55 ms per suite.</p></aside>
+      </div>
+    </section>
+
+    <section class="wrap section citation" id="cite">
+      <div class="section-heading"><p class="eyebrow">Citation</p><h2>BibTeX</h2></div>
+      <div class="citation-box">
+        <button id="copy-citation" type="button" hidden>Copy BibTeX</button>
+        <p id="copy-status" class="sr-only" role="status"></p>
+        <pre id="bibtex" tabindex="0"><code>@article{xu2026closurevla,
+  title   = {{CLOSURE-VLA}: Narrow Visual States for Efficient Robot Policies},
+  author  = {Xu, Youwen and Tan, Yunjie and Zeng, Rongxiang and Guo, Jing
+             and Wu, Zhijian and Zhang, Zhiyu and Li, Yixian},
+  journal = {arXiv preprint arXiv:2612.05230},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.05230}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>CLOSURE-VLA</span>
+    <a href="https://creativecommons.org/licenses/by/4.0/">Paper license · CC BY 4.0</a>
+  </footer>
+</body>
+</html>

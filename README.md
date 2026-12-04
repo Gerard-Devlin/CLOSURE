@@ -1,6 +1,6 @@
 # CLOSURE-VLA
 
-[![Project page](https://img.shields.io/badge/Project-Page-39FF14?style=flat-square)](https://gerard-devlin.github.io/CLOSURE/)
+[![Project page](https://img.shields.io/badge/Project-Page-2E7D48?style=flat-square)](https://gerard-devlin.github.io/CLOSURE/)
 [![arXiv:2612.05230](https://img.shields.io/badge/arXiv-2612.05230-B31B1B?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.05230)
 [![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper%20license-CC%20BY%204.0-405B83?style=flat-square)](https://creativecommons.org/licenses/by/4.0/)
 [![Hugging Face Weights](https://img.shields.io/badge/Hugging%20Face-Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=FFD21E)](https://huggingface.co/GerardDevlin/CLOSURE-weights)

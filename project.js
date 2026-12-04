@@ -66,7 +66,7 @@ const mobile = window.matchMedia("(max-width: 51rem)");
 
 function setMenu(open) {
   menu.hidden = !mobile.matches;
-  navigation.hidden = mobile.matches && !open;
+  navigation.inert = mobile.matches && !open;
   menu.setAttribute("aria-expanded", String(mobile.matches && open));
   menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
 }
@@ -111,3 +111,17 @@ for (const link of paperFigures) {
 figureDialog.addEventListener("click", event => {
   if (event.target === figureDialog) figureDialog.close();
 });
+
+const revealTargets = document.querySelectorAll(
+  ".article-content section > h2, .paper-figure, .chart-tabs, .citation-box",
+);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const revealObserver = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      revealObserver.unobserve(target);
+      target.setAttribute("data-scroll-reveal", "");
+    }
+  }, { rootMargin: "0px 0px -36px", threshold: .08 });
+  revealTargets.forEach(target => revealObserver.observe(target));
+}

@@ -1,5 +1,9 @@
 # CLOSURE-VLA
 
+[![arXiv:2612.05230](https://img.shields.io/badge/arXiv-2612.05230-B31B1B?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.05230)
+[![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper%20license-CC%20BY%204.0-405B83)](https://creativecommons.org/licenses/by/4.0/)
+[![Hugging Face Weights](https://img.shields.io/badge/Hugging%20Face-Weights-FFD21E?logo=huggingface&logoColor=FFD21E)](https://huggingface.co/GerardDevlin/CLOSURE-weights)
+
 CLOSURE K64 keeps 64 of the 512 visual positions at full width and evolves the
 remaining 448 as learned 128-channel states. The two routes share attention
 at the original positions. The full-width route runs the original
@@ -8,6 +12,15 @@ The OpenPI action expert reads the mixed-width prefix cache for its
 original ten denoising steps.
 
 ![CLOSURE-VLA architecture](docs/closure-architecture.png)
+
+## LIBERO results
+
+![LIBERO success across three backbones and success–latency trade-offs on π₀](docs/closure-libero-results.png)
+
+The left panel shows LIBERO success relative to CLOSURE K64 across OpenVLA-OFT,
+π₀, and π₀.₅. Red labels give raw success rates. The right panel plots average
+success against median decoder-trunk latency on π₀. For CLOSURE, K counts
+full-width visual positions.
 
 ## 🛠️ Installation
 

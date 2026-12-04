@@ -1,19 +1,35 @@
-for (const grid of document.querySelectorAll(".patch-grid")) {
-  const view = Number(grid.dataset.view);
-  for (let index = 0; index < 256; index += 1) {
-    const row = Math.floor(index / 16);
-    const col = index % 16;
-    const tile = Math.floor(row / 4) * 4 + Math.floor(col / 4);
-    const withinTile = (row % 4) * 4 + (col % 4);
-    const firstWide = (tile * 7 + view * 3) % 16;
+const sectionLinks = [...document.querySelectorAll(".section-index a")];
+const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
+const header = document.querySelector(".site-header");
 
-    const patch = document.createElement("span");
-    if (withinTile === firstWide || withinTile === (firstWide + 9) % 16) {
-      patch.className = "wide";
-    }
-    grid.append(patch);
+function updateSection() {
+  if (!sections.length || !header) return;
+  const top = header.getBoundingClientRect().bottom + 48;
+  let current = sections[0];
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= top) current = section;
+  }
+  const documentBottom = document.documentElement.scrollHeight;
+  if (window.scrollY + window.innerHeight >= documentBottom - 3) {
+    current = sections[sections.length - 1];
+  }
+  for (const link of sectionLinks) {
+    if (link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
   }
 }
+
+let scheduled = false;
+window.addEventListener("scroll", () => {
+  if (!scheduled) {
+    scheduled = true;
+    window.requestAnimationFrame(() => {
+      updateSection();
+      scheduled = false;
+    });
+  }
+}, { passive: true });
+updateSection();
 
 const copy = document.querySelector("#copy-citation");
 const bibtex = document.querySelector("#bibtex");
@@ -26,14 +42,14 @@ if (navigator.clipboard && copy && bibtex && status) {
       await navigator.clipboard.writeText(bibtex.innerText.trim());
       copy.textContent = "Copied";
       status.textContent = "BibTeX copied to clipboard.";
-      window.setTimeout(() => { copy.textContent = "Copy BibTeX"; }, 1600);
+      window.setTimeout(() => { copy.textContent = "Copy"; }, 1600);
     } catch {
+      bibtex.focus();
       const range = document.createRange();
       range.selectNodeContents(bibtex);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      bibtex.focus();
       status.textContent = "BibTeX selected. Use your keyboard to copy.";
     }
   });

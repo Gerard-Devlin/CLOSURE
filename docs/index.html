@@ -4,102 +4,125 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="CLOSURE-VLA accelerates frozen robot policies with mixed-width visual states that keep all visual positions accessible to attention.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CLOSURE-VLA | Narrow Visual States for Efficient Robot Policies">
+  <meta property="og:description" content="See how CLOSURE-VLA preserves visual positions and reduces policy latency on three backbones.">
+  <meta property="og:image" content="https://gerard-devlin.github.io/CLOSURE/closure-libero-results.png">
+  <meta property="og:image:alt" content="CLOSURE-VLA success and latency results on LIBERO">
+  <link rel="canonical" href="https://gerard-devlin.github.io/CLOSURE/">
   <title>CLOSURE-VLA | Narrow Visual States for Efficient Robot Policies</title>
   <link rel="stylesheet" href="project.css">
   <script src="project.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="topbar">
-    <div class="wrap navbar">
-      <a class="wordmark" href="./">CLOSURE<span>–</span>VLA</a>
-      <nav aria-label="Page sections">
-        <a href="#method">Method</a><a href="#results">Results</a><a href="#cite">Citation</a>
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="wordmark" href="./" aria-label="CLOSURE-VLA project home">CLOSURE<span>–</span>VLA</a>
+      <nav class="header-links" aria-label="Quick links">
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
       </nav>
-      <a class="nav-paper" href="https://arxiv.org/abs/2612.05230">arXiv</a>
     </div>
   </header>
   <main id="main">
-    <section class="hero">
-      <div class="wrap hero-layout">
-        <div class="hero-copy">
-          <p class="eyebrow">CLOSURE-VLA <span>·</span> December 2026</p>
-          <h1>Narrow Visual States for Efficient Robot Policies</h1>
-          <p class="intro">Keep every visual position available to attention. Run the original full-width blocks on a small subset.</p>
-          <div class="actions" aria-label="Project resources">
-            <a class="primary" href="https://arxiv.org/abs/2612.05230">Read the paper</a>
-            <a href="https://github.com/Gerard-Devlin/CLOSURE">Code</a>
-            <a href="https://huggingface.co/GerardDevlin/CLOSURE-weights">Weights</a>
+    <article aria-labelledby="title">
+      <div class="cover page-width">
+        <header class="cover-heading">
+          <p class="publication"><time datetime="2026-12-03">December 3, 2026</time><span aria-hidden="true">/</span>Research preprint</p>
+          <h1 id="title">Narrow Visual States for Efficient Robot Policies</h1>
+          <p class="dek">Full-width updates at 64 visual positions. Attention access at all 512.</p>
+          <p class="authors">
+            <span>Youwen Xu<sup>1</sup>,</span>
+            <span>Yunjie Tan<sup>2,†</sup>,</span>
+            <span>Rongxiang Zeng<sup>3,†</sup>,</span>
+            <span>Jing Guo<sup>2</sup>,</span>
+            <span>Zhijian Wu<sup>4</sup>,</span>
+            <span>Zhiyu Zhang<sup>1</sup>,</span>
+            <span>Yixian Li<sup>2,*</sup></span>
+          </p>
+          <div class="resource-links" aria-label="Project resources">
+            <a class="primary" href="https://arxiv.org/abs/2612.05230">Read paper</a>
+            <a href="https://github.com/Gerard-Devlin/CLOSURE">GitHub</a>
+            <a href="https://huggingface.co/GerardDevlin/CLOSURE-weights">Hugging Face</a>
           </div>
-        </div>
-        <figure class="routing" aria-label="Illustration of the K64 visual allocation. Dark pink patches are full width and pale green patches are narrow states.">
-          <div class="routing-top"><span>Visual state allocation</span><strong>K64</strong></div>
-          <div class="grids" aria-hidden="true">
-            <div><div class="patch-grid" data-view="0"></div><span>Main camera</span></div>
-            <div><div class="patch-grid" data-view="1"></div><span>Wrist camera</span></div>
+        </header>
+        <figure class="rollout">
+          <div class="rollout-frames">
+            <div><img src="closure-rollout-step-0.webp" width="347" height="347" alt="The robot starts above a table with a black bowl on a ramekin and an empty plate."><span>Step 0</span></div>
+            <div><img src="closure-rollout-step-44.webp" width="347" height="347" alt="The robot lifts the black bowl from the ramekin."><span>Step 44</span></div>
+            <div><img src="closure-rollout-step-89.webp" width="347" height="347" alt="The robot places the black bowl on the plate."><span>Step 89</span></div>
           </div>
-          <figcaption class="routing-legend">
-            <span><i class="wide-key"></i>64 full-width</span>
-            <span><i class="narrow-key"></i>448 narrow</span>
-          </figcaption>
+          <figcaption><strong>LIBERO-Spatial</strong> · A successful simulated rollout. The policy moves the black bowl from the ramekin to the plate.</figcaption>
         </figure>
       </div>
-    </section>
 
-    <div class="wrap authors">
-      <p>Youwen Xu<sup>1</sup>, Yunjie Tan<sup>2,†</sup>, Rongxiang Zeng<sup>3,†</sup>, Jing Guo<sup>2</sup>, Zhijian Wu<sup>4</sup>, Zhiyu Zhang<sup>1</sup>, Yixian Li<sup>2,*</sup></p>
-      <p class="affiliations"><sup>1</sup> East China University of Science and Technology &nbsp; <sup>2</sup> HHS Robotics &nbsp; <sup>3</sup> RWTH Aachen University &nbsp; <sup>4</sup> Westlake University</p>
-      <p class="affiliations">† Co-second authors. &nbsp; * Corresponding author.</p>
-    </div>
+      <div class="page-width article-layout">
+        <aside class="section-index">
+          <nav aria-label="On this page">
+            <p class="index-title">On this page</p>
+            <a href="#overview">Overview</a>
+            <a href="#motivation">Motivation</a>
+            <a href="#method">Method</a>
+            <a href="#results">Results</a>
+            <a href="#citation">Citation</a>
+          </nav>
+        </aside>
 
-    <section class="wrap section" id="method">
-      <div class="section-heading">
-        <p class="eyebrow">Method</p>
-        <h2>512 visual positions, two state widths</h2>
-      </div>
-      <div class="method-text">
-        <p>After a shared prefix, CLOSURE keeps 64 visual positions at full width. The other 448 carry 128-dimensional residual states, updated independently across layers. Both paths produce keys and values at their original positions.</p>
-        <p>We freeze the base policy and fit the narrow pathway on demonstrations. OpenVLA-OFT distills attention readouts and action chunks. On π₀ and π₀.₅, the narrow pathway builds the visual prefix cache that the action expert reads during denoising.</p>
-      </div>
-      <figure class="paper-figure">
-        <a href="closure-architecture.png"><img src="closure-architecture.png" width="1740" height="804" loading="lazy" decoding="async" alt="CLOSURE training and inference on OpenVLA-OFT, showing token routing, joint attention, and teacher distillation."></a>
-        <figcaption>Training and inference on OpenVLA-OFT. Only the training path uses the dense teacher.</figcaption>
-      </figure>
-    </section>
+        <div class="article-content">
+          <section id="overview" aria-labelledby="overview-heading">
+            <h2 id="overview-heading">Overview</h2>
+            <p class="lead">CLOSURE-VLA keeps each visual position accessible to attention while reducing the cost of updating most visual states.</p>
+            <p>After a shared prefix, 64 visual positions use the original full-width path. The other 448 carry independently updated, 128-dimensional residual states at their original positions. We fit the narrow pathway on demonstrations and keep the backbone frozen.</p>
+            <p>Across the four LIBERO suites, CLOSURE K64 reaches 96.35% success on OpenVLA-OFT and 96.30% on π₀.₅. Full-policy speedups are 1.34× on OFT against native dense and 1.30× and 1.31× on π₀ and π₀.₅ against matched-prefix dense.</p>
+          </section>
 
-    <section class="section results" id="results">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">Results</p>
-          <h2>LIBERO success and policy latency</h2>
-        </div>
-        <p class="section-intro">Across the four LIBERO suites, CLOSURE K64 reaches 96.35% on OpenVLA-OFT and 96.30% on π₀.₅. On π₀, increasing the wide budget to K128 raises success from 89.90% to 91.95%.</p>
-        <figure class="paper-figure">
-          <a href="closure-libero-results.png"><img src="closure-libero-results.png" width="2048" height="773" loading="lazy" decoding="async" alt="LIBERO success relative to CLOSURE across three backbones, and average success versus decoder-trunk latency for CLOSURE and pruning baselines on π₀."></a>
-          <figcaption>The left panel shows success relative to CLOSURE K64, with raw success rates in red. The right panel uses decoder-trunk latency on π₀. K counts full-width positions for CLOSURE and the target retained positions for pruning baselines.</figcaption>
-        </figure>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Full-policy speed and success table">
-          <table>
-            <caption>K64 success and full-policy speedup</caption>
-            <thead><tr><th scope="col">Backbone</th><th scope="col">Dense success</th><th scope="col">CLOSURE success</th><th scope="col">Full-policy speedup</th><th scope="col">Timing baseline</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">OpenVLA-OFT</th><td>96.95%</td><td>96.35%</td><td>1.34×</td><td>Native dense</td></tr>
-              <tr><th scope="row">π₀</th><td>93.10%</td><td>89.90%</td><td>1.30×</td><td>Matched-prefix dense</td></tr>
-              <tr><th scope="row">π₀.₅</th><td>96.75%</td><td>96.30%</td><td>1.31×</td><td>Matched-prefix dense</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">Success is compared with the native dense policy. Matched-prefix timing for the flow policies uses the same 512 active visual positions.</p>
-        <aside class="result-detail"><h3>Matched-cost pruning on π₀</h3><p>On 400 paired starts, CLOSURE solved 362 episodes and spatial-PCA K88 solved 262. Full-policy median latencies differed by at most 0.55 ms per suite.</p></aside>
-      </div>
-    </section>
+          <section id="motivation" aria-labelledby="motivation-heading">
+            <h2 id="motivation-heading">What early pruning misses</h2>
+            <p>In dense OFT, a median of 78% of final-block visual attention falls outside the 64 spatial-PCA patches across 40 initial observations. To test the effect on actions, we replay the same observations with the wide positions fixed. On Long, retaining narrow states reduces action MAE against the dense teacher from 0.03551 with deletion to 0.02236.</p>
+            <figure class="paper-figure">
+              <a href="closure-attention-analysis.png"><img src="closure-attention-analysis.png" width="1480" height="760" loading="lazy" decoding="async" alt="Visual attention outside 64 patches across OFT layers, fixed-input action error, and attention overlays for main and wrist cameras."></a>
+              <figcaption>Attention coverage and fixed-input action error on OFT. The pairwise action comparison uses the same wide positions in both policies.</figcaption>
+            </figure>
+          </section>
 
-    <section class="wrap section citation" id="cite">
-      <div class="section-heading"><p class="eyebrow">Citation</p><h2>BibTeX</h2></div>
-      <div class="citation-box">
-        <button id="copy-citation" type="button" hidden>Copy BibTeX</button>
-        <p id="copy-status" class="sr-only" role="status"></p>
-        <pre id="bibtex" tabindex="0"><code>@article{xu2026closurevla,
+          <section id="method" aria-labelledby="method-heading">
+            <h2 id="method-heading">Joint attention across two state widths</h2>
+            <p>Wide states use the frozen backbone’s projections and feed-forward layers. Narrow states generate native-head Q/K/V and use a smaller update driven by their attention output. Both paths take part in attention at their original positions.</p>
+            <p>On OpenVLA-OFT, the narrow pathway trains against teacher readouts and action chunks. On π₀ and π₀.₅, it produces the visual prefix cache that the action expert reads during denoising.</p>
+            <figure class="paper-figure">
+              <a href="closure-architecture.png"><img src="closure-architecture.png" width="3480" height="1608" loading="lazy" decoding="async" alt="CLOSURE training and inference on OpenVLA-OFT, showing spatial routing, joint attention and teacher distillation."></a>
+              <figcaption>Training and inference on OpenVLA-OFT. The dense teacher is used during training.</figcaption>
+            </figure>
+          </section>
+
+          <section id="results" aria-labelledby="results-heading">
+            <h2 id="results-heading">Success and latency on LIBERO</h2>
+            <p>At nearly the same full-policy latency on π₀, CLOSURE solved 362 of 400 paired episodes and spatial-PCA K88 solved 262. Their median latencies differed by at most 0.55 ms per suite.</p>
+            <figure class="paper-figure">
+              <a href="closure-libero-results.png"><img src="closure-libero-results.png" width="2048" height="773" loading="lazy" decoding="async" alt="Relative success on the four LIBERO suites across three backbones and average success versus decoder-trunk latency on π₀."></a>
+              <figcaption>Left, success relative to CLOSURE K64, with raw success rates in red. Right, average success versus median decoder-trunk latency on π₀. K counts full-width positions for CLOSURE and the target retained positions for pruning baselines.</figcaption>
+            </figure>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Full-policy speed and success table">
+              <table>
+                <caption>K64 success and full-policy speedup</caption>
+                <thead><tr><th scope="col">Backbone</th><th scope="col">Dense success</th><th scope="col">CLOSURE success</th><th scope="col">Full-policy speedup</th><th scope="col">Timing baseline</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">OpenVLA-OFT</th><td>96.95%</td><td>96.35%</td><td>1.34×</td><td>Native dense</td></tr>
+                  <tr><th scope="row">π₀</th><td>93.10%</td><td>89.90%</td><td>1.30×</td><td>Matched-prefix dense</td></tr>
+                  <tr><th scope="row">π₀.₅</th><td>96.75%</td><td>96.30%</td><td>1.31×</td><td>Matched-prefix dense</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">Success is compared with native dense. Matched-prefix timing uses the same 512 active visual positions.</p>
+          </section>
+
+          <section id="citation" aria-labelledby="citation-heading">
+            <h2 id="citation-heading">Citation</h2>
+            <div class="citation-box">
+              <div class="citation-toolbar"><span>BibTeX</span><button id="copy-citation" type="button" hidden>Copy</button></div>
+              <p id="copy-status" class="sr-only" role="status"></p>
+              <pre id="bibtex" tabindex="0"><code>@article{xu2026closurevla,
   title   = {{CLOSURE-VLA}: Narrow Visual States for Efficient Robot Policies},
   author  = {Xu, Youwen and Tan, Yunjie and Zeng, Rongxiang and Guo, Jing
              and Wu, Zhijian and Zhang, Zhiyu and Li, Yixian},
@@ -107,11 +130,17 @@
   year    = {2026},
   url     = {https://arxiv.org/abs/2612.05230}
 }</code></pre>
+            </div>
+          </section>
+        </div>
       </div>
-    </section>
+    </article>
   </main>
-  <footer class="wrap footer">
-    <span>CLOSURE-VLA</span>
+  <footer class="page-width footer">
+    <div>
+      <p><sup>1</sup> East China University of Science and Technology &nbsp; <sup>2</sup> HHS Robotics &nbsp; <sup>3</sup> RWTH Aachen University &nbsp; <sup>4</sup> Westlake University</p>
+      <p>† Co-second authors. &nbsp; * Corresponding author.</p>
+    </div>
     <a href="https://creativecommons.org/licenses/by/4.0/">Paper license · CC BY 4.0</a>
   </footer>
 </body>

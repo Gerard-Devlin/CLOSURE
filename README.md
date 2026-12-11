@@ -5,6 +5,11 @@
 [![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper%20license-CC%20BY%204.0-405B83?style=flat-square)](https://creativecommons.org/licenses/by/4.0/)
 [![Hugging Face Weights](https://img.shields.io/badge/Hugging%20Face-Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=FFD21E)](https://huggingface.co/GerardDevlin/CLOSURE-weights)
 
+Youwen Xu<sup>1</sup>, Yunjie Tan<sup>2,†</sup>, Rongxiang Zeng<sup>3,†</sup>, Jing Guo<sup>2</sup>, Zhijian Wu<sup>4</sup>, Zhiyu Zhang<sup>1</sup>, Zhe Wang<sup>1</sup>, Yixian Li<sup>2,*</sup>
+
+<sup>1</sup> East China University of Science and Technology · <sup>2</sup> HHS Robotics · <sup>3</sup> RWTH Aachen University · <sup>4</sup> Westlake University  
+† Co-second authors. * Corresponding author.
+
 CLOSURE K64 keeps 64 of the 512 visual positions at full width and evolves the
 remaining 448 as learned 128-channel states. The two routes share attention
 at the original positions. The full-width route runs the original
